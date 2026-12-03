@@ -10,7 +10,7 @@
     <details class="drawer"><summary>Is VitalCocoa a new product?</summary><div class="drawer__body"><p>VitalCocoa is the new name for {{ settings.old_brand_name | escape }}. It's the same cocoa, made by the same supplier.</p></div></details>
   {%- endif -%}
   <details class="drawer"><summary>What's your guarantee?</summary><div class="drawer__body"><p>{{ settings.guarantee_text | escape }}</p></div></details>
-  <details class="drawer"><summary>How fast does it ship?</summary><div class="drawer__body"><p>{% if settings.ships_48h %}Ships in 48 hours.{% else %}Orders ship from the US with tracking.{% endif %}</p></div></details>
+  <details class="drawer"><summary>How fast does it ship?</summary><div class="drawer__body"><p>{% if settings.ships_48h %}Ships in 48 hours.{% else %}Orders ship with tracking.{% endif %}</p></div></details>
   <details class="drawer"><summary>Can I change or cancel my subscription?</summary><div class="drawer__body"><p>Yes. You can skip, change or cancel anytime from your account.</p></div></details>
   {%- if settings.show_lab_results -%}
     <details class="drawer"><summary>Does cocoa contain heavy metals?</summary><div class="drawer__body"><p>All cocoa contains trace amounts of lead and cadmium from the soil. You can see the results for each batch on our <a href="/pages/batch-results">Batch Results page</a>.</p></div></details>
