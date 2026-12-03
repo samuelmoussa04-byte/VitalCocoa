@@ -26,7 +26,7 @@ VitalCocoa is a premium high-flavanol cocoa drink brand. This theme provides:
 - **Professional E-commerce** storefront built on Shopify 2.0
 - **Multi-market support** (US/CA with currency switching)
 - **Customer authentication** integration with Shopify accounts
-- **Feature parity** with the original MyNRG store
+- **Feature parity** with VitalCocoa brand standards
 - **Brand consistency** with VitalCocoa's brown/gold color scheme
 - **Mobile-responsive** design for all devices
 
@@ -62,8 +62,8 @@ VitalCocoa/
 │
 ├── assets/                # CSS, JavaScript, Images
 │   ├── theme.css          # Main stylesheet
-│   ├── mynrg.css          # MyNRG feature styles
-│   ├── mynrg.js           # Interactive features
+│   ├── vitalcocoa.css      # VitalCocoa theme styles
+│   ├── vitalcocoa.js       # Interactive features
 │   └── [other assets]
 │
 ├── layout/                # Page layouts
@@ -108,12 +108,12 @@ VitalCocoa/
 - ✅ **Rich Text** - Flexible content blocks
 - ✅ **Custom Pages** - About, Contact, etc.
 
-### MyNRG Feature Parity
-- ✅ **Header Layout** - Exactly like MyNRG
+### VitalCocoa Feature Set
+- ✅ **Header Layout** - Professional VitalCocoa design
 - ✅ **Footer Structure** - Multi-column navigation
 - ✅ **Product Cards** - Same styling and layout
 - ✅ **Customer Account Menu** - Native Shopify integration
-- ✅ **CSS/JS Assets** - MyNRG styles ported over
+- ✅ **CSS/JS Assets** - VitalCocoa brand integration
 
 ---
 
@@ -466,3 +466,19 @@ Refer to:
 **Branch**: main  
 **Last Updated**: November 25, 2026  
 **Status**: Production Ready ✅
+
+
+## Manual steps
+
+1. Metaobject definitions (Settings > Custom data > Metaobjects), both readable by the storefront:
+   - `customer_review`: display_name, quote, photo (optional), original_brand, incentivized, consent_on_file, rating (optional, 1-5). Never add sample entries. Do not publish review text that makes disease claims or shows unusual results as typical.
+   - `batch_result`: batch_number, production_date, flavanols_mg_per_serving, lead_mcg_per_serving, cadmium_mcg_per_serving, caffeine_mg_per_serving, lab_name, test_date, coa_file.
+2. Product: variants named "1 Tub", "3 Tubs", "6 Tubs" with real prices using one ending (.95 or .00). Add the subscription selling plan with Shopify Subscriptions. Then activate it.
+3. Pages and templates: the-science (page.science), faq (page.faq), about (page.about), advertorial (page.advertorial), batch-results (page.batch-results). Ad landing page: product URL with `?view=landing`.
+4. Paste `content/product-description.html` into the product description.
+5. Upload photos of the real tub: front, back, Supplement Facts panel and lifestyle shots.
+6. Theme settings: fill old_brand_name, caffeine_mg and serving_directions.
+7. Proof settings (all off by default):
+   - show_lab_results: only with a third-party lab report (COA) for flavanols, lead and cadmium.
+   - non_alkalized_confirmed: only when the supplier confirms it in writing.
+   - nothing_artificial_confirmed: only when the full ingredient list confirms it.

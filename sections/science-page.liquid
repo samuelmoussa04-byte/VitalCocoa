@@ -1,0 +1,24 @@
+<section class="sec">
+  <div class="wrap narrow">
+    <h1 class="h1">The science</h1>
+    <h2 class="h2">What flavanols are</h2>
+    <p>Flavanols are plant compounds found in cocoa beans, tea and berries.</p>
+    <h2 class="h2">What they do</h2>
+    <p>They help the body make nitric oxide, which helps blood vessels relax.*</p>
+    <ul class="claims"><li>Supports healthy blood flow and circulation.*</li><li>Supports healthy blood vessel function.*</li></ul>
+    <h2 class="h2">Why the dose matters</h2>
+    <p>COSMOS followed 21,442 US adults and gave them 500 mg of cocoa flavanols a day. VitalCocoa has {{ settings.flavanol_mg }} mg per serving. Our product was not part of that study.</p>
+    <p><a class="link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9170467">Read the study</a></p>
+    <h2 class="h2">Why most cocoa falls short</h2>
+    <p>Most store cocoa is Dutched, which means it is washed in an alkali to make it darker and smoother. That process strips out most of the flavanols, so a tablespoon of regular cocoa gives about 37 to 130 mg.</p>
+    {%- if settings.show_lab_results -%}
+      <h2 class="h2">Metals in cocoa</h2>
+      <p>All cocoa contains trace amounts of lead and cadmium from the soil. You can see the results for each batch on our <a href="/pages/batch-results">Batch Results page</a>.</p>
+    {%- endif -%}
+    {% render 'fda-footnote' %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Science page", "settings": [] }
+{% endschema %}

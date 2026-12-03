@@ -56,7 +56,7 @@
             </div>
             <div class="fld span-2">
               <label for="ContactForm-order">Order number <span class="opt">(optional)</span></label>
-              <input class="field" id="ContactForm-order" name="contact[Order number]" type="text" placeholder="#1001" maxlength="30" autocomplete="off">
+              <input class="field" id="ContactForm-order" name="contact[Order number]" type="text" placeholder="Order number" maxlength="30" autocomplete="off">
               <p class="help">It's in your order confirmation email, starting with #.</p>
               <p class="help help--hint" data-order-hint>Adding your order number helps us find your order faster.</p>
             </div>
@@ -77,10 +77,10 @@
     <aside class="side">
       <div class="side-card">
         <h2 class="h3">{{ section.settings.side_heading | escape }}</h2>
-        {%- if settings.support_email != blank -%}
+        {%- if section.settings.support_email != blank -%}
           <div class="email-line">
-            <a class="email-addr" href="mailto:{{ settings.support_email }}">{{ settings.support_email | escape }}</a>
-            <button class="copy-btn" type="button" data-copy="{{ settings.support_email | escape }}">Copy</button>
+            <a class="email-addr" href="mailto:{{ section.settings.support_email }}">{{ section.settings.support_email | escape }}</a>
+            <button class="copy-btn" type="button" data-copy="{{ section.settings.support_email | escape }}">Copy</button>
           </div>
         {%- endif -%}
         <dl class="side-list">
@@ -108,23 +108,24 @@
     { "type": "paragraph", "content": "Messages are emailed to your store's contact email (Settings > Store details). Set it to your support address." },
     { "type": "text", "id": "kicker", "label": "Small label", "default": "Contact" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "How can we help?" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Questions about an order, your subscription or the product? Send us a message and we'll reply by email within 24 hours, 7 days a week." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Questions about an order, your subscription or the product? Send us a message and we'll reply by email." },
     { "type": "header", "content": "Form" },
     { "type": "text", "id": "topic_label", "label": "Topic heading", "default": "What's this about?" },
     { "type": "text", "id": "topics", "label": "Topics", "info": "Separate with commas.", "default": "An order, My subscription, Shipping, A refund, The product, Something else" },
     { "type": "text", "id": "order_topics", "label": "Topics that show the order-number hint", "info": "Separate with commas.", "default": "An order, My subscription, Shipping, A refund" },
     { "type": "text", "id": "privacy_note", "label": "Note under the button", "default": "We only use your details to reply to you." },
     { "type": "text", "id": "success_heading", "label": "Success heading", "default": "Message sent." },
-    { "type": "text", "id": "success_text", "label": "Success text", "default": "Thanks for reaching out. We'll reply by email within 24 hours." },
+    { "type": "text", "id": "success_text", "label": "Success text", "default": "Thanks for reaching out. We'll reply by email." },
     { "type": "header", "content": "Side panel" },
     { "type": "text", "id": "side_heading", "label": "Heading", "default": "Email us directly" },
-    { "type": "paragraph", "content": "The email address comes from Theme settings > Brand." },
-    { "type": "text", "id": "reply_time", "label": "Reply time", "default": "Within 24 hours, 7 days a week" },
-    { "type": "text", "id": "refunds", "label": "Refunds", "default": "30-day money-back guarantee" },
+    { "type": "text", "id": "support_email", "label": "Support email" },
+    { "type": "paragraph", "content": "Add a support email to show it here." },
+    { "type": "text", "id": "reply_time", "label": "Reply time", "info": "Leave empty to hide." },
+    { "type": "text", "id": "refunds", "label": "Refunds", "default": "60-day guarantee on unopened tubs" },
     { "type": "text", "id": "ship_to", "label": "We ship to", "default": "The United States and Canada" },
     { "type": "checkbox", "id": "show_cancel_card", "label": "Show subscription cancel card", "default": true },
     { "type": "text", "id": "cancel_heading", "label": "Cancel card heading", "default": "Cancelling a subscription?" },
-    { "type": "textarea", "id": "cancel_text", "label": "Cancel card text", "default": "You don't need to email us. Log in to your account, open Subscriptions and press Cancel. It takes one click." },
+    { "type": "textarea", "id": "cancel_text", "label": "Cancel card text", "default": "You don't need to email us. Log in to your account to skip, change or cancel." },
     { "type": "text", "id": "cancel_button", "label": "Cancel card button", "default": "Go to my account" }
   ],
   "disabled_on": { "groups": ["header", "footer"] }

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "s1": { "type": "hero", "settings": { "heading": "Your hot chocolate isn't doing what you think.", "to_buy_box": true } },
+    "s2": { "type": "problem-dutching", "settings": { "heading": "Why most cocoa falls short" } },
+    "s3": { "type": "the-dose", "settings": {} },
+    "s4": { "type": "main-product", "settings": {} },
+    "s5": { "type": "comparison-table", "settings": {} },
+    "s6": { "type": "customer-reviews", "settings": {} },
+    "s7": { "type": "guarantee", "settings": {} },
+    "s8": { "type": "faq-accordion", "settings": {} }
+  },
+  "order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]
+}

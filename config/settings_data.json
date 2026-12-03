@@ -1,26 +1,3 @@
 {
-  "current": {
-    "store_name": "VitalCocoa",
-    "store_tagline": "Premium High-Flavanol Cocoa Drink",
-    "colors_primary": "#8B4513",
-    "colors_secondary": "#D4AF37",
-    "colors_accent": "#F5F5DC",
-    "colors_text": "#1a1a1a",
-    "colors_background": "#FFFFFF",
-    "font_heading_family": "sans-serif",
-    "font_body_family": "sans-serif",
-    "show_currency_switcher": true,
-    "show_customer_login": true,
-    "layout_product_columns": 3,
-    "layout_collection_columns": 4,
-    "enable_newsletter": true,
-    "newsletter_title": "Join the VitalCocoa Community",
-    "newsletter_subtitle": "Get updates on our premium cocoa products"
-  },
-  "presets": {
-    "Default": {
-      "store_name": "VitalCocoa",
-      "store_tagline": "Premium High-Flavanol Cocoa Drink"
-    }
-  }
+  "current": {}
 }

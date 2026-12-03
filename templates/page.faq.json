@@ -1,11 +1,6 @@
 {
   "sections": {
-    "faq-full": {
-      "type": "faq-accordion",
-      "settings": {
-        "preview_mode": false
-      }
-    }
+    "s1": { "type": "faq-accordion", "settings": { "short": false } }
   },
-  "order": ["faq-full"]
+  "order": ["s1"]
 }

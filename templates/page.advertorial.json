@@ -1,8 +1,6 @@
 {
   "sections": {
-    "advertorial": {
-      "type": "advertorial-body"
-    }
+    "s1": { "type": "advertorial-body", "settings": {} }
   },
-  "order": ["advertorial"]
+  "order": ["s1"]
 }

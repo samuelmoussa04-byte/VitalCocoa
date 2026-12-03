@@ -1,0 +1,35 @@
+<section class="sec">
+  <div class="wrap">
+    <h1 class="h1">Batch results</h1>
+    {%- assign batches = shop.metaobjects.batch_result.values -%}
+    {%- if settings.show_lab_results and batches.size > 0 -%}
+      <div class="field-row"><input class="field" type="search" data-batch-search aria-label="Search by batch number" placeholder="Batch number"></div>
+      <div class="vtable-wrap">
+        <table class="vtable">
+          <thead><tr><th>Batch</th><th>Made</th><th>Flavanols (mg)</th><th>Lead (mcg)</th><th>Cadmium (mcg)</th><th>Caffeine (mg)</th><th>Lab</th><th>Test date</th><th>Report</th></tr></thead>
+          <tbody>
+            {%- for b in batches -%}
+              <tr data-batch="{{ b.batch_number.value | escape }}">
+                <td>{{ b.batch_number.value | escape }}</td>
+                <td>{{ b.production_date.value | date: '%b %d, %Y' }}</td>
+                <td>{{ b.flavanols_mg_per_serving.value }}</td>
+                <td>{{ b.lead_mcg_per_serving.value }}</td>
+                <td>{{ b.cadmium_mcg_per_serving.value }}</td>
+                <td>{{ b.caffeine_mg_per_serving.value }}</td>
+                <td>{{ b.lab_name.value | escape }}</td>
+                <td>{{ b.test_date.value | date: '%b %d, %Y' }}</td>
+                <td>{% if b.coa_file.value %}<a href="{{ b.coa_file.value.url }}">PDF</a>{% endif %}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- else -%}
+      <p class="lede">Batch results will be posted here.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Batch results", "settings": [] }
+{% endschema %}

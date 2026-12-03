@@ -1,14 +1,14 @@
-{%- comment -%}
-  Placeholder section - to be built
-{%- endcomment -%}
-
-<div class="placeholder-section">
-  <p>Section: {{ section.id }}</p>
-</div>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2 center">How to drink it</h2>
+    <div class="grid-3">
+      <div class="card"><p class="num-label">01</p><h3 class="h3">One serving a day</h3><p>{{ settings.serving_directions | escape }}</p></div>
+      <div class="card"><p class="num-label">02</p><h3 class="h3">Make it yours</h3><p>It tastes like unsweetened dark chocolate, a little bitter, because the flavanols are the bitter part. Add honey, maple syrup or monk fruit if you like it sweeter.</p></div>
+      <div class="card"><p class="num-label">03</p><h3 class="h3">Keep it daily</h3><p>In the studies, people took flavanols every day for months. The habit matters more than anything else.</p></div>
+    </div>
+  </div>
+</section>
 
 {% schema %}
-{
-  "name": "Placeholder",
-  "settings": []
-}
+{ "name": "How to drink", "settings": [], "presets": [ { "name": "How to drink" } ] }
 {% endschema %}

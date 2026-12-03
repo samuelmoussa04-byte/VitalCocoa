@@ -1,8 +1,6 @@
 {
   "sections": {
-    "about": {
-      "type": "rich-text"
-    }
+    "s1": { "type": "about-page", "settings": {} }
   },
-  "order": ["about"]
+  "order": ["s1"]
 }

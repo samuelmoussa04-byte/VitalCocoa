@@ -1,0 +1,15 @@
+{%- capture list -%}{% render 'review-list' %}{%- endcapture -%}
+{%- assign list = list | strip -%}
+{%- if list != blank or section.blocks.size > 0 -%}
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2 center">Customer reviews</h2>
+    {%- if list != blank -%}<div class="grid-3">{{ list }}</div>{%- endif -%}
+    {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Customer reviews", "settings": [], "blocks": [ { "type": "@app" } ], "presets": [ { "name": "Customer reviews" } ] }
+{% endschema %}

@@ -1,14 +1,15 @@
-{%- comment -%}
-  Placeholder section - to be built
-{%- endcomment -%}
-
-<div class="placeholder-section">
-  <p>Section: {{ section.id }}</p>
-</div>
+{%- if settings.show_lab_results -%}
+<section class="sec">
+  <div class="wrap narrow center">
+    <h2 class="h2">Look up your batch</h2>
+    <form class="field-row" action="/pages/batch-results" method="get">
+      <input class="field" type="text" name="batch" aria-label="Batch number" placeholder="Batch number">
+      <button class="btn btn--line" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+{%- endif -%}
 
 {% schema %}
-{
-  "name": "Placeholder",
-  "settings": []
-}
+{ "name": "Batch lookup", "settings": [], "presets": [ { "name": "Batch lookup" } ] }
 {% endschema %}

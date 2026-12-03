@@ -1,36 +1,9 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "Header group",
   "sections": {
-    "announcement": {
-      "type": "announcement-bar",
-      "blocks": {
-        "msg-ship": { "type": "message", "settings": { "text": "Ships to the US & Canada", "link": "", "icon": "truck" } },
-        "msg-cancel": { "type": "message", "settings": { "text": "Cancel subscriptions in one click", "link": "", "icon": "cancel" } }
-      },
-      "block_order": ["msg-ship", "msg-cancel"],
-      "settings": {}
-    },
-    "header": {
-      "type": "header",
-      "settings": {
-        "menu": "main-menu",
-        "logo_text_1": "Vital",
-        "logo_text_2": "Cocoa",
-        "show_button": true,
-        "button_label": "Shop now",
-        "button_link": "/#shop"
-      }
-    }
+    "announcement": { "type": "announcement-bar", "settings": {} },
+    "header": { "type": "header", "settings": {} }
   },
   "order": ["announcement", "header"]
 }

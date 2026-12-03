@@ -1,11 +1,6 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page"
-    },
-    "science-content": {
-      "type": "rich-text"
-    }
+    "s1": { "type": "science-page", "settings": {} }
   },
-  "order": ["main", "science-content"]
+  "order": ["s1"]
 }

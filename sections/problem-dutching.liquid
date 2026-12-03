@@ -1,14 +1,28 @@
-{%- comment -%}
-  Placeholder section - to be built
-{%- endcomment -%}
-
-<div class="placeholder-section">
-  <p>Section: {{ section.id }}</p>
-</div>
+{%- assign mg = settings.flavanol_mg | append: '' -%}
+<section class="sec">
+  <div class="wrap narrow">
+    <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+    <p class="lede">{{ section.settings.text | escape }}</p>
+    <div class="bars">
+      <div>
+        <div class="bar__label">Regular cocoa: 37–130 mg per tablespoon</div>
+        <div class="bar__track"><span class="bar__fill" style="width: {{ 13000 | divided_by: settings.flavanol_mg | at_most: 100 }}%"></span></div>
+      </div>
+      <div>
+        <div class="bar__label">VitalCocoa: {{ mg }} mg per serving</div>
+        <div class="bar__track"><span class="bar__fill" style="width: 100%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 {% schema %}
 {
-  "name": "Placeholder",
-  "settings": []
+  "name": "Problem",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your hot chocolate isn't doing what you think." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Most store cocoa is 'Dutched', washed in an alkali to make it darker and smoother. That process strips out most of the flavanols, so a tablespoon of regular cocoa gives you about 37 to 130 mg. It's a bit like boiling orange juice and still calling it a vitamin C drink." }
+  ],
+  "presets": [ { "name": "Problem" } ]
 }
 {% endschema %}

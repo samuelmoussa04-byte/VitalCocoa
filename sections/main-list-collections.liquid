@@ -10,7 +10,7 @@
             {%- if c.featured_image -%}
               {{ c.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: c.title }}
             {%- else -%}
-              <img src="{{ 'vitalcocoa-product-120.png' | asset_url }}" alt="{{ c.title | escape }}" width="1400" height="1400" loading="lazy">
+              {{ 'product-1' | placeholder_svg_tag }}
             {%- endif -%}
           </div>
           <span class="pcard__title">{{ c.title | escape }}</span>

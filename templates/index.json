@@ -1,90 +1,18 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
-      "blocks": {
-        "stat-1": {
-          "type": "stat",
-          "settings": {
-            "value": "High-Flavanol",
-            "label": "Premium Cocoa"
-          }
-        },
-        "stat-2": {
-          "type": "stat",
-          "settings": {
-            "value": "Natural",
-            "label": "No Additives"
-          }
-        },
-        "stat-3": {
-          "type": "stat",
-          "settings": {
-            "value": "30 days",
-            "label": "money-back guarantee"
-          }
-        }
-      },
-      "block_order": ["stat-1", "stat-2", "stat-3"],
-      "settings": {
-        "kicker": "Premium High-Flavanol Cocoa",
-        "heading": "Make your daily",
-        "heading_accent": "cup count.",
-        "text": "VitalCocoa is a premium high-flavanol cocoa drink with rich chocolate flavour, made for your daily ritual.",
-        "link_label": "",
-        "tag_title": "VitalCocoa"
-      }
-    },
-    "strip": {
-      "type": "facts-strip",
-      "blocks": {
-        "fact-1": {
-          "type": "fact",
-          "settings": {
-            "text": "Premium High-Flavanol Cocoa"
-          }
-        },
-        "fact-2": {
-          "type": "fact",
-          "settings": {
-            "text": "Available in 1, 3 & 6 Tub Options"
-          }
-        },
-        "fact-3": {
-          "type": "fact",
-          "settings": {
-            "text": "Ships to the US & Canada"
-          }
-        },
-        "fact-4": {
-          "type": "fact",
-          "settings": {
-            "text": "30-Day Money Back Guarantee"
-          }
-        },
-        "fact-5": {
-          "type": "fact",
-          "settings": {
-            "text": "Natural Ingredients"
-          }
-        },
-        "fact-6": {
-          "type": "fact",
-          "settings": {
-            "text": "Join the VitalCocoa Community"
-          }
-        }
-      },
-      "block_order": ["fact-1", "fact-2", "fact-3", "fact-4", "fact-5", "fact-6"],
-      "settings": {}
-    },
-    "featured-product": {
-      "type": "featured-product",
-      "settings": {
-        "subtitle": "Premium High-Flavanol Cocoa Drink",
-        "bullets": ""
-      }
-    }
+    "s1": { "type": "hero", "settings": {} },
+    "s2": { "type": "trust-strip", "settings": {} },
+    "s3": { "type": "problem-dutching", "settings": {} },
+    "s4": { "type": "the-dose", "settings": {} },
+    "s5": { "type": "what-flavanols-do", "settings": {} },
+    "s6": { "type": "batch-lookup", "settings": {} },
+    "s7": { "type": "how-it-works-steps", "settings": {} },
+    "s8": { "type": "ritual-gallery", "settings": {} },
+    "s9": { "type": "comparison-table", "settings": {} },
+    "s10": { "type": "guarantee", "settings": {} },
+    "s11": { "type": "customer-reviews", "settings": {} },
+    "s12": { "type": "faq-accordion", "settings": {} },
+    "s13": { "type": "email-capture", "settings": {} }
   },
-  "order": ["hero", "strip", "featured-product"]
+  "order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13"]
 }

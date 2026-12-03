@@ -1,14 +1,10 @@
-{%- comment -%}
-  Placeholder section - to be built
-{%- endcomment -%}
-
-<div class="placeholder-section">
-  <p>Section: {{ section.id }}</p>
-</div>
+<section class="sec">
+  <div class="wrap narrow center">
+    <p><span class="seal">{{ settings.guarantee_days }}-day guarantee</span></p>
+    <p class="lede">{{ settings.guarantee_text | escape }}</p>
+  </div>
+</section>
 
 {% schema %}
-{
-  "name": "Placeholder",
-  "settings": []
-}
+{ "name": "Guarantee", "settings": [], "presets": [ { "name": "Guarantee" } ] }
 {% endschema %}

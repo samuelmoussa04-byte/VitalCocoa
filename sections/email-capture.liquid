@@ -1,14 +1,7 @@
-{%- comment -%}
-  Placeholder section - to be built
-{%- endcomment -%}
-
-<div class="placeholder-section">
-  <p>Section: {{ section.id }}</p>
-</div>
+<section class="sec sec--sand">
+  <div class="wrap narrow center">{% render 'email-form', form_id: 'HomeEmail' %}</div>
+</section>
 
 {% schema %}
-{
-  "name": "Placeholder",
-  "settings": []
-}
+{ "name": "Email signup", "settings": [], "presets": [ { "name": "Email signup" } ] }
 {% endschema %}

@@ -1,235 +1,56 @@
 [
   {
-    "name": "Theme",
+    "name": "theme_info",
+    "theme_name": "VitalCocoa",
+    "theme_version": "2.0.0",
+    "theme_author": "VitalCocoa",
+    "theme_documentation_url": "https://github.com/samuelmoussa04-byte/VitalCocoa",
+    "theme_support_url": "https://github.com/samuelmoussa04-byte/VitalCocoa/issues"
+  },
+  {
+    "name": "Design",
     "settings": [
-      {
-        "type": "header",
-        "content": "Colors"
-      },
-      {
-        "type": "color",
-        "id": "accent_color",
-        "label": "Accent (Primary button, links)",
-        "default": "#7A3E26"
-      },
-      {
-        "type": "color",
-        "id": "accent_deep_color",
-        "label": "Accent Deep (Footer, button hover)",
-        "default": "#45271D"
-      },
-      {
-        "type": "color",
-        "id": "text_color",
-        "label": "Text (All headings and body)",
-        "default": "#2B1A14"
-      },
-      {
-        "type": "color",
-        "id": "text_muted_color",
-        "label": "Text Muted (Secondary text, prices)",
-        "default": "#6E5A4C"
-      },
-      {
-        "type": "color",
-        "id": "page_bg_color",
-        "label": "Page Background",
-        "default": "#F7F1E8"
-      },
-      {
-        "type": "color",
-        "id": "surface_color",
-        "label": "Surface (Cards, drawers)",
-        "default": "#FFFCF7"
-      },
-      {
-        "type": "color",
-        "id": "savings_color",
-        "label": "Savings/Gold (Badges, pills)",
-        "default": "#C2A15A"
-      },
-      {
-        "type": "header",
-        "content": "Typography"
-      },
-      {
-        "type": "checkbox",
-        "id": "use_display_font",
-        "label": "Use Cormorant Garamond for headings (H1/H2)",
-        "default": true
-      },
-      {
-        "type": "header",
-        "content": "Header & Footer"
-      },
-      {
-        "type": "text",
-        "id": "logo_text_1",
-        "label": "Logo text (first part)",
-        "default": "Vital"
-      },
-      {
-        "type": "text",
-        "id": "logo_text_2",
-        "label": "Logo text (colored part)",
-        "default": "Cocoa"
-      },
-      {
-        "type": "text",
-        "id": "header_button_label",
-        "label": "Header button label",
-        "default": "Shop VitalCocoa"
-      },
-      {
-        "type": "text",
-        "id": "header_button_link",
-        "label": "Header button link",
-        "default": "/collections/all"
-      },
-      {
-        "type": "text",
-        "id": "footer_wordmark_1",
-        "label": "Footer wordmark (first part)",
-        "default": "Vital"
-      },
-      {
-        "type": "text",
-        "id": "footer_wordmark_2",
-        "label": "Footer wordmark (colored part)",
-        "default": "Cocoa"
-      },
-      {
-        "type": "textarea",
-        "id": "footer_disclaimer",
-        "label": "FDA Disclaimer",
-        "default": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Consult your healthcare provider before use if you are pregnant, nursing, taking medication (including blood thinners or blood pressure medication), or have a medical condition."
-      },
-      {
-        "type": "text",
-        "id": "footer_bottom_note",
-        "label": "Footer bottom note",
-        "default": "Ships to the United States and Canada"
-      },
-      {
-        "type": "header",
-        "content": "Localization"
-      },
-      {
-        "type": "checkbox",
-        "id": "show_currency_switch",
-        "label": "Show currency switcher (US/CA)",
-        "default": true
-      },
-      {
-        "type": "header",
-        "content": "Product Information"
-      },
-      {
-        "type": "text",
-        "id": "flavanol_mg",
-        "label": "Cocoa flavanols per serving (mg)",
-        "default": "500"
-      },
-      {
-        "type": "text",
-        "id": "caffeine_mg",
-        "label": "Caffeine per serving (mg)",
-        "default": "12"
-      },
-      {
-        "type": "text",
-        "id": "servings_per_tub",
-        "label": "Servings per tub",
-        "default": "30"
-      },
-      {
-        "type": "header",
-        "content": "Pricing & Shipping"
-      },
-      {
-        "type": "text",
-        "id": "product_1_price",
-        "label": "Price per tub (1 tub)",
-        "default": "$39.99"
-      },
-      {
-        "type": "text",
-        "id": "product_3_price",
-        "label": "Price per tub (3 tubs)",
-        "default": "$99.99"
-      },
-      {
-        "type": "text",
-        "id": "product_6_price",
-        "label": "Price per tub (6 tubs)",
-        "default": "$179.99"
-      },
-      {
-        "type": "text",
-        "id": "free_ship_threshold",
-        "label": "Free shipping threshold (USD)",
-        "default": "150"
-      },
-      {
-        "type": "header",
-        "content": "Guarantee & Returns"
-      },
-      {
-        "type": "text",
-        "id": "guarantee_days",
-        "label": "Guarantee days",
-        "default": "60"
-      },
-      {
-        "type": "textarea",
-        "id": "guarantee_text",
-        "label": "Guarantee text",
-        "default": "If VitalCocoa isn't for you, send back any unopened tubs within 60 days for a full refund."
-      },
-      {
-        "type": "header",
-        "content": "Subscriptions"
-      },
-      {
-        "type": "text",
-        "id": "subscription_discount",
-        "label": "Subscribe & save discount (%)",
-        "default": "10"
-      },
-      {
-        "type": "header",
-        "content": "Announcements & Popups"
-      },
-      {
-        "type": "text",
-        "id": "announcement_bar_text",
-        "label": "Announcement bar text",
-        "default": "Every batch lab-tested. Results printed on every tub."
-      },
-      {
-        "type": "text",
-        "id": "announcement_bar_text_2",
-        "label": "Announcement bar secondary message",
-        "default": "Free US shipping on orders over $150."
-      },
-      {
-        "type": "checkbox",
-        "id": "show_fda_footnote",
-        "label": "Show FDA footnote on pages with health claims",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "exit_intent_enabled",
-        "label": "Enable exit-intent email capture (desktop only)",
-        "default": false
-      },
-      {
-        "type": "checkbox",
-        "id": "mobile_email_capture_enabled",
-        "label": "Enable mobile email capture slide-in (after 30 seconds)",
-        "default": false
-      }
+      { "type": "color", "id": "color_page", "label": "Page background", "default": "#F7F1E8" },
+      { "type": "color", "id": "color_surface", "label": "Surface", "default": "#FFFCF7" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#2B1A14" },
+      { "type": "color", "id": "color_text_muted", "label": "Muted text", "default": "#6E5A4C" },
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#7A3E26" },
+      { "type": "color", "id": "color_accent_deep", "label": "Deep accent", "default": "#45271D" },
+      { "type": "color", "id": "color_savings", "label": "Savings gold", "default": "#C2A15A" },
+      { "type": "checkbox", "id": "use_display_font", "label": "Use Cormorant Garamond for large headings", "default": true },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "image_picker", "id": "share_image", "label": "Social sharing image" }
+    ]
+  },
+  {
+    "name": "VitalCocoa product facts",
+    "settings": [
+      { "type": "product", "id": "main_product", "label": "Main product", "info": "If empty, the first product in the store is used." },
+      { "type": "number", "id": "flavanol_mg", "label": "Cocoa flavanols per serving (mg)", "default": 600 },
+      { "type": "number", "id": "servings", "label": "Servings per tub", "default": 25 },
+      { "type": "text", "id": "caffeine_mg", "label": "Caffeine per serving (mg)", "info": "Leave blank until known." },
+      { "type": "text", "id": "serving_directions", "label": "Serving directions", "default": "Add one serving to 8–10 oz of hot or cold milk, coffee or a smoothie." },
+      { "type": "text", "id": "old_brand_name", "label": "Previous brand name" },
+      { "type": "number", "id": "guarantee_days", "label": "Guarantee days", "default": 60 },
+      { "type": "textarea", "id": "guarantee_text", "label": "Guarantee text", "default": "If VitalCocoa isn't for you, send back any unopened tubs within 60 days for a full refund." },
+      { "type": "number", "id": "free_ship_threshold", "label": "Free shipping threshold (dollars)", "info": "Leave blank to hide." },
+      { "type": "checkbox", "id": "ships_48h", "label": "Show Ships in 48 hours", "default": false }
+    ]
+  },
+  {
+    "name": "Proof features",
+    "settings": [
+      { "type": "paragraph", "content": "Turn these on only when the documents are in hand." },
+      { "type": "checkbox", "id": "show_lab_results", "label": "Show lab results", "info": "Only turn on after the supplier's lab report or ingredient list confirms it.", "default": false },
+      { "type": "checkbox", "id": "non_alkalized_confirmed", "label": "Non-alkalized cocoa confirmed", "info": "Only turn on after the supplier's lab report or ingredient list confirms it.", "default": false },
+      { "type": "checkbox", "id": "nothing_artificial_confirmed", "label": "Nothing artificial confirmed", "info": "Only turn on after the supplier's lab report or ingredient list confirms it.", "default": false }
+    ]
+  },
+  {
+    "name": "Email capture",
+    "settings": [
+      { "type": "checkbox", "id": "exit_intent_enabled", "label": "Exit-intent capture on desktop", "default": false },
+      { "type": "checkbox", "id": "mobile_capture_enabled", "label": "Slide-in on mobile after 30 seconds", "default": false }
     ]
   }
 ]

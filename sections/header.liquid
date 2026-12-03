@@ -1,95 +1,50 @@
-{%- assign logo_style = 'height: ' | append: section.settings.logo_height | append: 'px; width: auto;' -%}
-{%- if localization.country.iso_code == 'CA' -%}
-  {%- assign target_country_code = 'US' -%}
-  {%- assign target_currency = 'USD' -%}
-{%- else -%}
-  {%- assign target_country_code = 'CA' -%}
-  {%- assign target_currency = 'CAD' -%}
-{%- endif -%}
-{%- assign us_available = false -%}
-{%- assign ca_available = false -%}
-{%- for country in localization.available_countries -%}
-  {%- if country.iso_code == 'US' -%}
-    {%- assign us_available = true -%}
-  {%- elsif country.iso_code == 'CA' -%}
-    {%- assign ca_available = true -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- assign show_currency_switch = false -%}
-{%- if us_available and ca_available -%}
-  {%- if localization.country.iso_code == 'US' or localization.country.iso_code == 'CA' -%}
-    {%- assign show_currency_switch = true -%}
-  {%- endif -%}
-{%- endif -%}
+{%- unless template.suffix == 'advertorial' -%}
+{%- assign minimal = false -%}
+{%- if template.suffix == 'landing' -%}{%- assign minimal = true -%}{%- endif -%}
+{%- capture shop_url -%}{% render 'product-url' %}{%- endcapture -%}
+{%- capture nav -%}
+  <a href="{{ shop_url | strip }}">Shop</a>
+  <a href="/pages/the-science">The Science</a>
+  <a href="/pages/faq">FAQ</a>
+  <a href="/pages/about">About</a>
+  {%- if settings.show_lab_results -%}<a href="/pages/batch-results">Batch Results</a>{%- endif -%}
+{%- endcapture -%}
 <header class="hdr">
   <div class="wrap hdr__in">
-    <nav class="hdr__nav" aria-label="Main">
-      {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-      {%- endfor -%}
-    </nav>
-    <button class="hdr__icon hdr__menu" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
-    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+    <nav class="hdr__nav" aria-label="Main">{% unless minimal %}{{ nav }}{% endunless %}</nav>
+    {%- unless minimal -%}
+      <button class="hdr__icon hdr__menu" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    {%- endunless -%}
+    <a class="logo" href="{{ routes.root_url }}">
       {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, style: logo_style, loading: 'eager' }}
+        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, height: 32 }}
       {%- else -%}
-        {{ section.settings.logo_text_1 | escape }}<span>{{ section.settings.logo_text_2 | escape }}</span>
+        Vital<span>Cocoa</span>
       {%- endif -%}
     </a>
     <div class="hdr__end">
-      {%- if show_currency_switch -%}
-        {%- form 'localization', id: 'CurrencyForm', class: 'hdr__currency-form' -%}
-          <input type="hidden" name="country_code" value="{{ target_country_code }}">
-          <button class="hdr__currency" type="submit" aria-label="Switch currency to {{ target_currency }}">
-            {{ localization.country.currency.iso_code }}
-          </button>
-        {%- endform -%}
-      {%- endif -%}
-      {%- if section.settings.show_button and section.settings.button_label != blank -%}
-        <a class="btn btn--blue hdr__btn" href="{{ section.settings.button_link | default: '#shop' }}">{{ section.settings.button_label | escape }}</a>
-      {%- endif -%}
-      {%- if shop.customer_accounts_enabled -%}
-        <div class="hdr__account-wrap">
-          <shopify-account class="hdr__account" menu="{{ section.settings.customer_account_menu | default: 'customer-account-main-menu' }}">
-            <span slot="signed-out-avatar" class="hdr__account-guest" aria-hidden="true"><svg><use href="#i-person"/></svg></span>
-          </shopify-account>
-          {%- if customer -%}
-            {%- assign account_name = customer.first_name | default: customer.name -%}
-            {%- if account_name != blank -%}<span class="hdr__account-name">Hi, {{ account_name | escape }}</span>{%- endif -%}
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-      <a class="hdr__icon" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items">
+      {%- unless minimal -%}
+        <a class="hdr__icon" href="{{ routes.search_url }}" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></svg></a>
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="hdr__icon" href="{{ routes.account_url }}" aria-label="Account"><svg aria-hidden="true"><use href="#i-person"/></svg></a>
+        {%- endif -%}
+      {%- endunless -%}
+      <a class="hdr__icon" href="{{ routes.cart_url }}" data-cart-open aria-label="Cart">
         <svg aria-hidden="true"><use href="#i-bag"/></svg>
-        {%- if cart.item_count > 0 -%}<span class="hdr__count">{{ cart.item_count }}</span>{%- endif -%}
+        <span class="hdr__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
       </a>
     </div>
   </div>
-  <nav class="wrap hdr__drawer" aria-label="Mobile">
-    {%- for link in section.settings.menu.links -%}
-      <a href="{{ link.url }}">{{ link.title | escape }}</a>
-    {%- endfor -%}
-  </nav>
+  {%- unless minimal -%}<nav class="wrap hdr__drawer" aria-label="Mobile">{{ nav }}</nav>{%- endunless -%}
 </header>
+{%- endunless -%}
 
 {% schema %}
 {
   "name": "Header",
   "tag": "div",
   "class": "section-header",
-  "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Edit in Online Store > Navigation. Suggested: Shop (#shop), How it works (/#how), The science (/#science), FAQ (/#faq), Contact (/pages/contact)." },
-    { "type": "header", "content": "Logo" },
-    { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Optional. If empty, the text logo below is used." },
-    { "type": "range", "id": "logo_height", "label": "Logo image height", "min": 16, "max": 60, "step": 2, "unit": "px", "default": 28 },
-    { "type": "text", "id": "logo_text_1", "label": "Text logo, first part", "default": "Vital" },
-    { "type": "text", "id": "logo_text_2", "label": "Text logo, colored part", "default": "Cocoa" },
-    { "type": "header", "content": "Button" },
-    { "type": "checkbox", "id": "show_button", "label": "Show button", "default": true },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
-    { "type": "text", "id": "button_link", "label": "Button link", "default": "/#shop" },
-    { "type": "link_list", "id": "customer_account_menu", "label": "Customer account menu", "default": "customer-account-main-menu" }
-  ],
+  "settings": [ { "type": "image_picker", "id": "logo", "label": "Logo image" } ],
   "enabled_on": { "groups": ["header"] }
 }
 {% endschema %}

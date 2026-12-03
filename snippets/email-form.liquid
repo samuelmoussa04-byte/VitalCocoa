@@ -1,0 +1,14 @@
+{%- form 'customer', id: form_id -%}
+  <p class="h3">Join the VitalCocoa list.</p>
+  <p>Recipes, new flavors and offers. No spam, unsubscribe anytime.</p>
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <p role="status">Thanks, you're on the list.</p>
+  {%- else -%}
+    <div class="field-row">
+      <input class="field" type="email" name="contact[email]" required autocomplete="email" aria-label="Email address" placeholder="Email address">
+      <button class="btn btn--line" type="submit">Join</button>
+    </div>
+    {{ form.errors | default_errors }}
+  {%- endif -%}
+{%- endform -%}

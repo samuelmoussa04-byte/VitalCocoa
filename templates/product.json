@@ -1,48 +1,13 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "main-product",
-      "blocks": {
-        "drawer-shipping": {
-          "type": "drawer",
-          "settings": {
-            "title": "Shipping",
-            "content": "<p>We ship to the United States and Canada. Delivery times and rates are shown at checkout.</p>"
-          }
-        },
-        "drawer-subs": {
-          "type": "drawer",
-          "settings": {
-            "title": "Subscriptions and cancelling",
-            "content": "<p>Subscribing is optional. If you do, open your account, go to Subscriptions and press Cancel. No phone call and no email.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "drawer-shipping",
-        "drawer-subs"
-      ],
-      "settings": {
-        "subtitle": "Premium High-Flavanol Cocoa Drink",
-        "bullets": ""
-      }
-    },
-    "safety": {
-      "type": "safety-note",
-      "settings": {}
-    }
+    "s1": { "type": "main-product", "settings": {} },
+    "s2": { "type": "problem-dutching", "settings": {} },
+    "s3": { "type": "the-dose", "settings": {} },
+    "s4": { "type": "how-it-works-steps", "settings": {} },
+    "s5": { "type": "comparison-table", "settings": {} },
+    "s6": { "type": "guarantee", "settings": {} },
+    "s7": { "type": "customer-reviews", "settings": {} },
+    "s8": { "type": "faq-accordion", "settings": {} }
   },
-  "order": [
-    "main",
-    "safety"
-  ]
+  "order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]
 }

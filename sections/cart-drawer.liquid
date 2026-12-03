@@ -1,0 +1,42 @@
+<dialog class="drawer-cart" data-cart-drawer aria-label="Cart">
+  <div class="drawer-cart__head">
+    <p class="h3">Your cart</p>
+    <button class="mini-btn" type="button" data-cart-close aria-label="Close cart">×</button>
+  </div>
+  <div data-cart-body data-count="{{ cart.item_count }}">
+    {%- if settings.free_ship_threshold != blank and cart.item_count > 0 -%}
+      {%- assign goal = settings.free_ship_threshold | times: 100 -%}
+      {%- assign left = goal | minus: cart.total_price -%}
+      {%- assign pct = cart.total_price | times: 100 | divided_by: goal | at_most: 100 -%}
+      <p>{% if left > 0 %}You're {{ left | money }} away from free US shipping.{% else %}You have free US shipping.{% endif %}</p>
+      <div class="shipbar"><span style="width: {{ pct }}%"></span></div>
+    {%- endif -%}
+    {%- for item in cart.items -%}
+      <div class="drawer-cart__line">
+        <div>{% if item.image %}{{ item.image | image_url: width: 128 | image_tag: alt: item.product.title, loading: 'lazy' }}{% endif %}</div>
+        <div>
+          <strong>{{ item.product.title | escape }}</strong><br>
+          {%- unless item.product.has_only_default_variant -%}<span class="fine">{{ item.variant.title | escape }}</span><br>{%- endunless -%}
+          <button class="mini-btn" type="button" data-key="{{ item.key }}" data-cart-change="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">−</button>
+          <span>{{ item.quantity }}</span>
+          <button class="mini-btn" type="button" data-key="{{ item.key }}" data-cart-change="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity">+</button>
+        </div>
+        <div>{{ item.final_line_price | money }}<br><button class="mini-btn" type="button" data-key="{{ item.key }}" data-cart-change="0">Remove</button></div>
+      </div>
+    {%- else -%}
+      <p>Your cart is empty.</p>
+    {%- endfor -%}
+    {%- if cart.item_count > 0 -%}
+      {%- assign upsell = section.settings.upsell -%}
+      {%- if upsell != blank -%}<p class="fine">You might also like <a href="{{ upsell.url }}">{{ upsell.title | escape }}</a>.</p>{%- endif -%}
+      <p><strong>Subtotal: {{ cart.total_price | money_with_currency }}</strong></p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button class="btn btn--blue btn--lg btn--block" type="submit" name="checkout">Check out</button>
+      </form>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% schema %}
+{ "name": "Cart drawer", "settings": [ { "type": "product", "id": "upsell", "label": "Optional upsell" } ] }
+{% endschema %}

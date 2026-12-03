@@ -1,8 +1,6 @@
 {
   "sections": {
-    "batch-lookup": {
-      "type": "batch-lookup"
-    }
+    "s1": { "type": "batch-results", "settings": {} }
   },
-  "order": ["batch-lookup"]
+  "order": ["s1"]
 }

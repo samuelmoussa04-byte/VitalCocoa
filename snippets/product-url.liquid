@@ -1,0 +1,2 @@
+{%- assign p = settings.main_product | default: collections.all.products.first -%}
+{%- if p != blank -%}{{ p.url }}{% if landing %}?view=landing{% endif %}{%- else -%}{{ routes.all_products_collection_url }}{%- endif -%}

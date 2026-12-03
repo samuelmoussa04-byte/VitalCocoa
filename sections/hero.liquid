@@ -1,71 +1,27 @@
-{%- assign promo_product = section.settings.promo_product -%}
-{%- assign promo_variant = promo_product.selected_or_first_available_variant -%}
-{%- assign halloween_promo_now = 'now' | date: '%s' | plus: 0 -%}
-{%- assign halloween_promo_active = false -%}
-{%- if halloween_promo_now < 1793941200 -%}
-  {%- assign halloween_promo_active = true -%}
-{%- endif -%}
-{%- if promo_variant.compare_at_price > promo_variant.price -%}
-  {%- assign promo_savings = promo_variant.compare_at_price | minus: promo_variant.price -%}
-  {%- assign promo_percentage = promo_savings | times: 100.0 | divided_by: promo_variant.compare_at_price | round -%}
-{%- endif -%}
-<section class="hero"{% if section.settings.anchor_id != blank %} id="{{ section.settings.anchor_id | escape }}"{% endif %}>
-  {%- if halloween_promo_active -%}
-    <svg class="hero__web hero__web--left" viewBox="0 0 110 86" aria-hidden="true" focusable="false">
-      <path d="M0 0v86M0 0h110M0 0l82 86M0 0l110 55M0 0l54 86M0 0l110 28M0 0l28 86M0 0l110 75M0 22c23 0 28 9 31 25 3 15 12 23 30 25M0 43c16 0 22 7 26 19 3 9 9 14 21 16M0 64c10 0 15 4 19 11"/>
-    </svg>
-    <svg class="hero__web hero__web--right" viewBox="0 0 110 86" aria-hidden="true" focusable="false">
-      <path d="M110 0v86M110 0H0M110 0 28 86M110 0 0 55M110 0 56 86M110 0 0 28M110 0 82 86M110 0 0 75M110 22c-23 0-28 9-31 25-3 15-12 23-30 25M110 43c-16 0-22 7-26 19-3 9-9 14-21 16M110 64c-10 0-15 4-19 11"/>
-    </svg>
-    <svg class="hero__bat hero__bat--left" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><use href="#halloween-bat"/></svg>
-    <svg class="hero__bat hero__bat--right" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><use href="#halloween-bat"/></svg>
-  {%- endif -%}
+{%- assign p = settings.main_product | default: collections.all.products.first -%}
+{%- assign mg = settings.flavanol_mg | append: '' -%}
+<section class="hero">
   <div class="wrap hero__grid">
     <div>
-      {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
-      {%- if promo_variant.compare_at_price > promo_variant.price -%}
-        <div class="hero__promo" aria-label="Last day for the Halloween special: save {{ promo_percentage }} percent">
-          <span class="hero__promo-label">Last day for the Halloween special · Save {{ promo_percentage }}%</span>
-          <span class="hero__promo-prices">
-            <strong>{{ promo_variant.price | money_with_currency }}</strong>
-            <s>{{ promo_variant.compare_at_price | money_with_currency }}</s>
-          </span>
-          <span class="hero__promo-detail">One bottle · No code needed</span>
-        </div>
-      {%- endif -%}
-      <h1 class="h1">{{ section.settings.heading | escape }}{% if section.settings.heading_accent != blank %} <span class="blue">{{ section.settings.heading_accent | escape }}</span>{% endif %}</h1>
-      {%- if section.settings.text != blank -%}<p class="lede">{{ section.settings.text | escape }}</p>{%- endif -%}
+      <p class="kicker">{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+      <p class="lede">{{ section.settings.text | replace: '[mg]', mg | escape }}</p>
       <div class="hero__cta">
-        {%- if section.settings.button_label != blank -%}
-          <a class="btn btn--blue btn--lg" href="{{ section.settings.button_link | default: '#shop' }}">{{ section.settings.button_label | escape }}</a>
-        {%- endif -%}
-        {%- if section.settings.link_label != blank -%}
-          <a class="link" href="{{ section.settings.link_url | default: '#how' }}">{{ section.settings.link_label | escape }}</a>
-        {%- endif -%}
+        <a class="btn btn--blue btn--lg" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
+        {%- unless section.settings.to_buy_box -%}<a class="link" href="/pages/the-science">Why most cocoa falls short</a>{%- endunless -%}
       </div>
-      {%- if section.blocks.size > 0 -%}
-        <ul class="stats">
-          {%- for block in section.blocks -%}
-            <li {{ block.shopify_attributes }}><strong>{{ block.settings.value | escape }}</strong><span>{{ block.settings.label | escape }}</span></li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
+      <p class="hero__note">{{ settings.guarantee_days }}-day guarantee on unopened tubs · 0 g sugar · {{ settings.servings }} servings{% if settings.ships_48h %} · Ships in 48 hours{% endif %}</p>
     </div>
     <div class="hero__photo-wrap">
       <div class="photo photo--hero">
-        {%- if section.settings.image != blank -%}
-          {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1400', sizes: '(min-width: 861px) 50vw, 100vw' }}
-        {%- endif -%}
-        {%- if section.settings.tag_title != blank -%}
-          <div class="photo__tag"><strong>{{ section.settings.tag_title | escape }}</strong>{{ section.settings.tag_text | escape }}</div>
+        {%- if p.featured_image != blank -%}
+          {{ p.featured_image | image_url: width: 1400 | image_tag: alt: p.title, fetchpriority: 'high', loading: 'eager' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag }}
         {%- endif -%}
       </div>
-      {%- if halloween_promo_active -%}
-        <svg class="hero__spider" viewBox="0 0 30 76" aria-hidden="true" focusable="false">
-          <path d="M15 0v43" />
-          <ellipse cx="15" cy="50" rx="4" ry="5" />
-          <path d="m12 48-6-4m6 8-7 2m12-6 6-4m-6 8 7 2m-11 0-5 7m8-7 5 7" />
-        </svg>
+      {%- if section.settings.mug != blank -%}
+        <div class="photo">{{ section.settings.mug | image_url: width: 700 | image_tag: alt: 'A mug of cocoa', loading: 'lazy' }}</div>
       {%- endif -%}
     </div>
   </div>
@@ -74,43 +30,13 @@
 {% schema %}
 {
   "name": "Hero",
-  "tag": "div",
-  "max_blocks": 3,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Small label", "default": "NAD+ Resveratrol · 120 capsules" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "It's 3pm. Your second coffee" },
-    { "type": "text", "id": "heading_accent", "label": "Heading, colored part", "default": "isn't working." },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "VitalCocoa is a daily high-flavanol cocoa supplement for natural wellness support. Enjoy it in your morning routine for daily wellness and antioxidant support.*" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop VitalCocoa" },
-    { "type": "text", "id": "button_link", "label": "Button link", "default": "#shop" },
-    { "type": "text", "id": "link_label", "label": "Second link label", "default": "How it works" },
-    { "type": "text", "id": "link_url", "label": "Second link", "default": "#how" },
-    { "type": "product", "id": "promo_product", "label": "Product for sale badge" },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "Square works best. If empty, the built-in bottle photo is used." },
-    { "type": "text", "id": "tag_title", "label": "Image tag, bold line", "default": "Daily support for cellular energy*" },
-    { "type": "text", "id": "tag_text", "label": "Image tag, second line", "default": "Ships to the US & Canada" },
-    { "type": "text", "id": "anchor_id", "label": "Section ID (optional)" }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "High-flavanol cocoa" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hot chocolate, with the flavanols left in." },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "[mg] is replaced by the flavanol setting.", "default": "Most cocoa loses most of its flavanols in processing. VitalCocoa gives you [mg] mg in every serving, more than the daily amount used in the largest cocoa study ever run. It tastes like rich dark chocolate, with 0 g sugar. VitalCocoa was not part of that study." },
+    { "type": "image_picker", "id": "mug", "label": "Mug photo" },
+    { "type": "checkbox", "id": "to_buy_box", "label": "Button scrolls to the buy box on this page", "default": false }
   ],
-  "blocks": [
-    {
-      "type": "stat",
-      "name": "Stat",
-      "settings": [
-        { "type": "text", "id": "value", "label": "Number", "default": "30" },
-        { "type": "text", "id": "label", "label": "Label", "default": "capsules in every bottle" }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "Hero",
-      "blocks": [
-        { "type": "stat", "settings": { "value": "120", "label": "capsules in every bottle" } },
-        { "type": "stat", "settings": { "value": "1", "label": "capsule a day" } },
-        { "type": "stat", "settings": { "value": "30 days", "label": "money-back guarantee" } }
-      ]
-    }
-  ],
-  "disabled_on": { "groups": ["header", "footer"] }
+  "presets": [ { "name": "Hero" } ]
 }
 {% endschema %}

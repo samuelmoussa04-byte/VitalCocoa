@@ -1,0 +1,64 @@
+# VitalCocoa rules for every session
+
+Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sections 3 to 5 of the build brief follow.
+
+## 3. Product facts you may use (and nothing beyond these)
+
+| Fact | Value | Notes |
+|---|---|---|
+| Product name | VitalCocoa High-Flavanol Cocoa | |
+| Cocoa flavanols | 600 mg per serving | From the facts panel. Theme setting `flavanol_mg`, default 600 |
+| Servings | 25 per tub | Setting `servings`, default 25 |
+| Sugar | 0 g | On the tub |
+| Serving directions | `{{SERVING_DIRECTIONS}}` | Label says 4 scoops per serving; owner must confirm. Default text: "Add one serving to 8–10 oz of hot or cold milk, coffee or a smoothie." |
+| Caffeine | `{{CAFFEINE_MG}}` | Unknown. Hide any caffeine line while the setting is blank |
+| Guarantee | 60 days, unopened tubs only | "If VitalCocoa isn't for you, send back any unopened tubs within 60 days for a full refund." |
+| Shipping speed | "Ships in 48 hours" | Only if setting `ships_48h` is on (default off) |
+| Prices | `{{PRICE_1}}`, `{{PRICE_3}}`, `{{PRICE_6}}` | Pending. Pull real prices from product variants |
+
+**Never state:** calories (the tub conflicts with itself), epicatechin, "1200 mg", iron/fiber/%DV figures, "made in USA", "heavy metal free", or anything about the old label's badges.
+
+---
+
+## 4. Who we sell to and how we sound
+
+**Buyers:**
+1. **The Heart Watcher (main buyer).** 55–70, men and women. Their check-up numbers are creeping up. Has tried dark chocolate or regular cocoa. Feels a quiet worry and thinks most supplements are hype. Needs plain words, a reason past cocoa didn't help, and real numbers.
+2. **The Label Reader.** 45–65, longevity-minded, listens to health podcasts. Reads every label closely. Notices any copy that doesn't match the tub, which is why the copy must match.
+3. **The Cocoa Ritualist.** 40–65, leans female, often not a coffee drinker. Wants a warm, calm drink that's good for her and doesn't taste fake.
+
+**Voice rules:**
+- Plain everyday words at a 5th–7th grade reading level. Prefer short concrete words ("keeps", "shows", "drink") over Latin ones ("utilizes", "optimal").
+- Write full natural sentences. No choppy fragments ("Pure. Tested. Proven.") and no "That's not X. That's Y." pairs.
+- Use numbers instead of adjectives ("600 mg per serving" beats "powerful dose").
+- Warm, never cute. No exclamation marks in body copy and no emojis.
+- Never use: revolutionary, miracle, game-changer, superfood, detox, clinically proven, doctor recommended, #1, best.
+- Never mock the buyer.
+- Luxury comes from restraint: lots of white space, few words per screen, and gold used sparingly.
+
+---
+
+## 5. Compliance — hard limits (US dietary supplement, FDA/FTC)
+
+**Allowed claims (each needs an asterisk and the footnote):**
+- "Supports healthy blood flow and circulation.*"
+- "Supports healthy blood vessel function.*"
+- "600 mg of cocoa flavanols per serving."
+- "More than the daily amount of cocoa flavanols used in COSMOS, the largest cocoa study ever run." Whenever COSMOS is mentioned, also say "VitalCocoa was not part of that study."
+
+**Footnote:** render it on every page that has a starred claim, and in the footer:
+"*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+"Consult your doctor before use if you are pregnant, nursing, taking medication (especially blood thinners or blood pressure medication), or have a medical condition."
+
+**Never:**
+- Say it lowers blood pressure or cholesterol, or prevents heart disease, heart attack or stroke. Never say it treats, cures or reverses anything.
+- Say "replace your medication" or compare it to medication.
+- Say "clinically proven" or "doctor recommended" about VitalCocoa.
+- Say "tested in COSMOS" or "COSMOS-approved."
+- Make any timed promise ("results in 2 weeks", "in 120 minutes").
+- Say "zero heavy metals" or "no heavy metals."
+- Use fake countdowns, fake stock counts ("only 9 left"), fake reviews, fake ratings, fake customer counts or fake "as seen in" logos.
+- Show review text that makes disease claims (blood pressure, cholesterol, medication) or presents unusual results as typical.
+
+---
+

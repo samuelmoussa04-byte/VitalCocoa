@@ -1,4 +1,4 @@
-/* MyNrg theme interactions. No dependencies. */
+/* VitalCocoa theme interactions. No dependencies. */
 (function () {
   'use strict';
 
@@ -23,72 +23,6 @@
     btn.addEventListener('click', function () {
       var target = btn.closest(btn.getAttribute('data-dismiss'));
       if (target) target.hidden = true;
-    });
-  });
-
-  /* ---------- first-order email offer ---------- */
-  document.querySelectorAll('[data-first-order-popup]').forEach(function (popup) {
-    var close = popup.querySelector('[data-first-order-close]');
-    var submitted = popup.querySelector('[data-first-order-copy]');
-    var form = popup.querySelector('#FirstOrderOfferForm');
-
-    if (close) close.addEventListener('click', function () { popup.close(); });
-    popup.addEventListener('click', function (event) {
-      if (event.target === popup) popup.close();
-    });
-
-    var copyButton = popup.querySelector('[data-first-order-copy]');
-    if (copyButton) {
-      var copyLabel = copyButton.textContent;
-      copyButton.addEventListener('click', function () {
-        var code = copyButton.getAttribute('data-first-order-copy');
-        var copied = function () {
-          copyButton.textContent = 'Copied';
-          window.setTimeout(function () { copyButton.textContent = copyLabel; }, 1800);
-        };
-        var fallbackCopy = function () {
-          var input = document.createElement('textarea');
-          input.value = code;
-          input.setAttribute('readonly', '');
-          input.style.position = 'fixed';
-          input.style.opacity = '0';
-          document.body.appendChild(input);
-          input.select();
-          try {
-            if (document.execCommand('copy')) {
-              copied();
-            } else {
-              copyButton.textContent = 'Copy unavailable';
-            }
-          } finally {
-            input.remove();
-          }
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(copied).catch(fallbackCopy);
-          return;
-        }
-        fallbackCopy();
-      });
-    }
-
-    if (submitted || (form && form.querySelector('[role="alert"]'))) {
-      popup.showModal();
-    } else {
-      window.setTimeout(function () {
-        if (!popup.open) popup.showModal();
-      }, 1200);
-    }
-  });
-
-  /* ---------- Halloween footer easter egg ---------- */
-  document.querySelectorAll('[data-halloween-egg]').forEach(function (btn) {
-    var message = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!message) return;
-    btn.addEventListener('click', function () {
-      var expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-      message.hidden = expanded;
     });
   });
 
@@ -155,7 +89,7 @@
       }
       priceEls.forEach(function (el) { el.textContent = money(price, form); });
       perDayEls.forEach(function (el) { el.textContent = money(Math.round(price / days), form) + '/day'; });
-      if (atcLabel) atcLabel.textContent = soldOut ? 'Sold out' : 'Add to cart · ' + money(price, form);
+      if (atcLabel) atcLabel.textContent = soldOut ? 'Sold out' : 'Add to cart — ' + money(price, form);
       if (subTerms) subTerms.hidden = !isSub;
       if (onceTerms) onceTerms.hidden = isSub;
 
@@ -178,7 +112,7 @@
         if (per) per.textContent = money(Math.round(pPrice / pDays), form) + '/day';
       });
 
-      document.dispatchEvent(new CustomEvent('mynrg:buy-change', { detail: { price: money(price, form), label: d.label || '' } }));
+      document.dispatchEvent(new CustomEvent('vc:buy-change', { detail: { price: money(price, form), label: d.label || '' } }));
     }
 
     form.addEventListener('change', render);
@@ -247,7 +181,7 @@
       stickyBaseBottom = parseFloat(window.getComputedStyle(sticky).bottom) || stickyBaseBottom;
       update();
     });
-    document.addEventListener('mynrg:buy-change', function (e) {
+    document.addEventListener('vc:buy-change', function (e) {
       var p = sticky.querySelector('[data-sticky-price]');
       if (p) p.textContent = e.detail.price;
     });
@@ -304,7 +238,99 @@
       });
     });
   });
-})();
+
+  /* ---------- cart drawer (Cart AJAX API) ---------- */
+  var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+  function drawer() { return document.querySelector('[data-cart-drawer]'); }
+  function paint(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var next = doc.querySelector('[data-cart-body]');
+    var body = document.querySelector('[data-cart-body]');
+    if (!next || !body) return;
+    body.innerHTML = next.innerHTML;
+    var count = next.getAttribute('data-count');
+    document.querySelectorAll('[data-cart-count]').forEach(function (el) {
+      el.textContent = count;
+      el.hidden = count === '0';
+    });
+  }
+  function openDrawer() { var d = drawer(); if (d && !d.open) d.showModal(); }
+  function post(path, body) {
+    return fetch(root + path, { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
+      .then(function (r) { if (!r.ok) throw new Error('cart'); return r.json(); });
+  }
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.matches('[data-buy-form]') || !drawer()) return;
+    e.preventDefault();
+    var data = new FormData(form);
+    data.append('sections', 'cart-drawer');
+    data.append('sections_url', window.location.pathname);
+    post('cart/add.js', data)
+      .then(function (json) { paint(json.sections['cart-drawer']); openDrawer(); })
+      .catch(function () { form.submit(); });
+  });
+  document.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-cart-open]');
+    if (open && drawer()) { e.preventDefault(); openDrawer(); return; }
+    if (e.target.closest('[data-cart-close]')) { drawer().close(); return; }
+    var change = e.target.closest('[data-cart-change]');
+    if (change) {
+      var data = new FormData();
+      data.append('id', change.getAttribute('data-key'));
+      data.append('quantity', change.getAttribute('data-cart-change'));
+      data.append('sections', 'cart-drawer');
+      post('cart/change.js', data)
+        .then(function (json) { paint(json.sections['cart-drawer']); })
+        .catch(function () { window.location.href = root + 'cart'; });
+    }
+  });
+
+  /* ---------- keep UTM parameters on internal links ---------- */
+  var here = new URLSearchParams(window.location.search);
+  var keep = [];
+  here.forEach(function (v, k) { if (k.indexOf('utm_') === 0) keep.push([k, v]); });
+  if (keep.length) {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      keep.forEach(function (pair) { if (!url.searchParams.has(pair[0])) url.searchParams.set(pair[0], pair[1]); });
+      a.href = url.toString();
+    });
+  }
+
+  /* ---------- batch search ---------- */
+  var search = document.querySelector('[data-batch-search]');
+  if (search) {
+    var rows = document.querySelectorAll('[data-batch]');
+    var filter = function () {
+      var q = search.value.trim().toLowerCase();
+      rows.forEach(function (r) { r.hidden = q !== '' && r.getAttribute('data-batch').toLowerCase().indexOf(q) === -1; });
+    };
+    search.value = here.get('batch') || '';
+    search.addEventListener('input', filter);
+    filter();
+  }
+
+  /* ---------- optional email capture, off unless enabled in settings ---------- */
+  var capture = document.querySelector('[data-capture]');
+  if (capture) {
+    var shown = false;
+    var show = function () {
+      if (shown || sessionStorage.getItem('vc-capture')) return;
+      shown = true;
+      capture.hidden = false;
+    };
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      if (capture.hasAttribute('data-mobile')) setTimeout(show, 30000);
+    } else if (capture.hasAttribute('data-exit')) {
+      document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0) show(); });
+    }
+    capture.querySelector('[data-capture-close]').addEventListener('click', function () {
+      capture.hidden = true;
+      sessionStorage.setItem('vc-capture', '1');
+    });
+  }})();
 
 /* review carousel: tap or click toggles pause (hover and keyboard focus pause it via CSS) */
 document.querySelectorAll('[data-rv]').forEach(function (el) {
