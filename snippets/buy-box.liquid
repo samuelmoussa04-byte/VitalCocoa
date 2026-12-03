@@ -57,6 +57,8 @@
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.guarantee_days }}-day guarantee</li>
     </ul>
 
+    <div class="scam"><span class="scam__icon" aria-hidden="true">!</span><div><strong>Please be careful of scams &mdash; we do not sell on Amazon.</strong><p>VitalCocoa products are only sold here at <a href="/">vitalcocoa.store</a>. Beware of unauthorized listings on Amazon or eBay.</p></div></div>
+
     {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
 
     {%- form 'product', product, data-buy-form: '', data-currency: cart.currency.iso_code, data-locale: request.locale.iso_code -%}
@@ -82,23 +84,28 @@
                 assign qty = v.title | split: ' ' | first | plus: 0 | at_least: 1
                 assign alloc = v.selling_plan_allocations | first
                 assign save = 0
+                assign was = v.compare_at_price | default: 0
                 if single_price > 0 and qty > 1
                   assign full = single_price | times: qty
                   assign save = full | minus: v.price | times: 100.0 | divided_by: full | round
+                  if full > v.price
+                    assign was = full
+                  endif
                 endif
               -%}
               <label class="pack">
-                {%- if qty == 6 -%}<span class="pack__flag">BEST VALUE</span>{%- endif -%}
-                <input type="radio" name="pack" value="{{ v.id }}"{% if v.id == selected.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %} data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-compare-price="{{ v.compare_at_price | default: 0 }}"{% if alloc %} data-sub-price="{{ alloc.price }}" data-selling-plan="{{ alloc.selling_plan.id }}"{% endif %} data-days="{{ qty | times: settings.servings }}">
+                {%- if qty == 3 -%}<span class="pack__flag">BEST VALUE</span>{%- endif -%}
+                <input type="radio" name="pack" value="{{ v.id }}"{% if v.id == selected.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %} data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-compare-price="{{ was }}"{% if alloc %} data-sub-price="{{ alloc.price }}" data-selling-plan="{{ alloc.selling_plan.id }}"{% endif %} data-days="{{ qty | times: settings.servings }}">
                 <span class="pack__radio" aria-hidden="true"></span>
                 <span>
                   <span class="pack__name">{% if product.has_only_default_variant %}1 Tub{% else %}{{ v.title | escape }}{% endif %}{% if save > 0 %}<span class="save-pill">SAVE {{ save }}%</span>{% endif %}</span>
                   <span class="pack__note">{% if v.available %}{{ qty | times: settings.servings }} servings{% else %}Sold out{% endif %}</span>
                 </span>
-                <span class="pack__price"><strong data-pack-price>{{ v.price | money }}</strong></span>
+                <span class="pack__price">{% if was > v.price %}<s data-pack-compare>{{ was | money }}</s>{% endif %}<strong data-pack-price>{{ v.price | money }}</strong>{% if qty > 1 %}<span>{{ v.price | divided_by: qty | money }} a tub</span>{% endif %}</span>
               </label>
             {%- endfor -%}
           </div>
+          {%- if product.variants.size > 1 -%}<p class="packs__note">Crossed-out prices show what that many single tubs would cost.</p>{%- endif -%}
         </fieldset>
       {%- endunless -%}
 

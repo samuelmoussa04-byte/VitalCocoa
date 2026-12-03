@@ -5,5 +5,5 @@
   assign later = settings.launch_later_price | plus: 0
 -%}
 {%- if product != blank and today <= last_day and product.price < later -%}
-  <p class="offer"><strong>December sale: {{ product.price | money }} through {{ settings.launch_last_day | date: '%B %-d' }}.</strong> Save {{ later | minus: product.price | money }} before it goes to {{ later | money }}.</p>
+  <p class="offer"><strong>December sale: 1 tub for {{ product.price | money }} through {{ settings.launch_last_day | date: '%B %-d' }}.</strong> Save {{ later | minus: product.price | money }} before it goes to {{ later | money }}.</p>
 {%- endif -%}
