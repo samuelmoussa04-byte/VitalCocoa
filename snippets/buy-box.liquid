@@ -102,6 +102,8 @@
         </fieldset>
       {%- endunless -%}
 
+      {% render 'launch-offer', product: product %}
+
       <div class="atc">
         <button class="btn btn--blue btn--lg btn--block" type="submit" name="add"{% unless selected.available %} disabled{% endunless %}>
           <span data-atc-label>{% if selected.available %}Add to cart — {{ selected.price | money }}{% else %}Sold out{% endif %}</span>

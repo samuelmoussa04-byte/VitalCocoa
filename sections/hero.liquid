@@ -14,6 +14,7 @@
       <h1 class="h1">{{ section.settings.heading | escape }}{% if section.settings.highlight != blank %} <span class="underline">{{ section.settings.highlight | escape }}</span>{% endif %}</h1>
       {%- if section.settings.explainer != blank -%}<p class="hero__explain">{{ section.settings.explainer | escape }}</p>{%- endif -%}
       <p class="lede">{{ section.settings.text | replace: '[mg]', mg | escape }}</p>
+      {%- render 'launch-offer', product: p -%}
       <div class="hero__cta">
         <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
         <a class="btn btn--white btn--lg btn--lift" href="/pages/the-science">Read the science</a>
