@@ -8,7 +8,7 @@
     "std": { "type": "standard", "settings": {} },
     "s3": { "type": "problem-dutching", "settings": {} },
     "s4": { "type": "the-dose", "settings": {} },
-    "s5": { "type": "what-flavanols-do", "settings": {} },
+    "s5": { "type": "flavanol-guide", "settings": {} },
     "s6": { "type": "batch-lookup", "settings": {} },
     "s7": { "type": "how-it-works-steps", "settings": {} },
     "s8": { "type": "ritual-gallery", "settings": {} },

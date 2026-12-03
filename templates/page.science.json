@@ -1,6 +1,6 @@
 {
-  "sections": {
+  "sections": { "guide": { "type": "flavanol-guide", "settings": {} },
     "s1": { "type": "science-page", "settings": {} }
   },
-  "order": ["s1"]
+  "order": ["s1", "guide"]
 }
