@@ -43,12 +43,18 @@
     <p class="buy__sub">{{ settings.flavanol_mg }} mg cocoa flavanols · {{ settings.servings }} servings · 0 g sugar{% if settings.caffeine_mg != blank %} · {{ settings.caffeine_mg | escape }} mg caffeine{% endif %}</p>
     {%- if settings.non_alkalized_confirmed -%}<p>Made with non-alkalized cocoa</p>{%- endif -%}
     {%- if settings.nothing_artificial_confirmed -%}<p>Nothing artificial</p>{%- endif -%}
-    <p class="buy__lede">Most cocoa loses most of its flavanols in processing. VitalCocoa gives you {{ settings.flavanol_mg }} mg in every serving and tastes like rich dark chocolate.</p>
+    <p class="buy__lede">A deep, dark chocolate cup that keeps what most cocoa washes away.</p>
     <ul class="buy__checks">
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.flavanol_mg }} mg flavanols</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.flavanol_mg }} mg cocoa flavanols</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Supports healthy blood flow and circulation*</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Supports healthy blood vessel function*</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Helps your body make nitric oxide*</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Helps blood vessels relax*</li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>0 g sugar</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Supports healthy blood flow*</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.servings }} servings</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Deep dark chocolate taste</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mixes into milk, coffee or smoothies</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.servings }} servings per tub</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.guarantee_days }}-day guarantee</li>
     </ul>
 
     {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
