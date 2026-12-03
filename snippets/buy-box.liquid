@@ -109,6 +109,7 @@
         <ul class="ticksrow ticksrow--center">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.guarantee_days }}-day guarantee</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Secure checkout</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free US shipping</li>
           {%- if settings.ships_48h -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg>Ships in 48 hours</li>{%- endif -%}
         </ul>
         {{ form | payment_button }}
@@ -121,7 +122,7 @@
       <details class="drawer"><summary>What's inside</summary><div class="drawer__body"><p>{{ settings.flavanol_mg }} mg of cocoa flavanols per serving and 0 g sugar. See the Supplement Facts panel on the tub for the full label.</p></div></details>
       <details class="drawer"><summary>How to use</summary><div class="drawer__body"><p>{{ settings.serving_directions | escape }}</p><p>Add honey, maple syrup or monk fruit if you like it sweeter.</p></div></details>
       {%- if settings.show_lab_results -%}<details class="drawer"><summary>Lab results</summary><div class="drawer__body"><p><a href="/pages/batch-results">See the results for each batch.</a></p></div></details>{%- endif -%}
-      <details class="drawer"><summary>Shipping and returns</summary><div class="drawer__body"><p>{% if settings.ships_48h %}Ships in 48 hours.{% else %}Orders ship with tracking.{% endif %}</p><p>{{ settings.guarantee_text | escape }}</p></div></details>
+      <details class="drawer"><summary>Shipping and returns</summary><div class="drawer__body"><p>{% if settings.ships_48h %}Ships in 48 hours.{% else %}Orders ship with tracking.{% endif %} Shipping is free in the US.</p><p>{{ settings.guarantee_text | escape }}</p></div></details>
       <details class="drawer"><summary>Safety</summary><div class="drawer__body"><p>Consult your doctor before use if you are pregnant, nursing, taking medication (especially blood thinners or blood pressure medication), or have a medical condition.</p></div></details>
     </div>
   </div>
