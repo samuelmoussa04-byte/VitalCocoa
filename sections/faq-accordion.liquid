@@ -1,6 +1,6 @@
 <section class="sec" id="faq">
   <div class="wrap narrow">
-    <h2 class="h2">Questions</h2>
+    {% if template.suffix == 'faq' %}<h1 class="h1">Questions</h1>{% else %}<h2 class="h2">Questions</h2>{% endif %}
     {% render 'faq-list', short: section.settings.short %}
   </div>
 </section>
