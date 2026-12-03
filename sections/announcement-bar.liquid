@@ -1,7 +1,7 @@
 {%- unless template.suffix == 'advertorial' or template.suffix == 'landing' -%}
   <div class="announce" data-announce>
     <ul>
-      <li><span class="announce__pill">{{ settings.guarantee_days }}-day guarantee</span> On every unopened tub</li>
+      <li><a class="announce__pill" href="/policies/refund-policy">{{ settings.guarantee_days }}-day guarantee</a></li>
       {%- if settings.free_ship_threshold != blank -%}
         <li>Free US shipping on orders over ${{ settings.free_ship_threshold }}.</li>
       {%- endif -%}
