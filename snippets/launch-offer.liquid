@@ -1,9 +1,9 @@
-{%- comment -%} Launch price with a real end date. Hides itself after the last day, or once the price reaches the later price. Params: product. {%- endcomment -%}
+{%- comment -%} Sale price with a real end date. Hides itself after the last day, or once the price reaches the later price. Params: product. {%- endcomment -%}
 {%- liquid
   assign today = 'now' | date: '%Y%m%d' | plus: 0
   assign last_day = settings.launch_last_day | remove: '-' | plus: 0
   assign later = settings.launch_later_price | plus: 0
 -%}
 {%- if product != blank and today <= last_day and product.price < later -%}
-  <p class="offer"><strong>Launch price: {{ product.price | money }} through {{ settings.launch_last_day | date: '%B %-d' }}.</strong> Save {{ later | minus: product.price | money }} before it goes to {{ later | money }}.</p>
+  <p class="offer"><strong>December sale: {{ product.price | money }} through {{ settings.launch_last_day | date: '%B %-d' }}.</strong> Save {{ later | minus: product.price | money }} before it goes to {{ later | money }}.</p>
 {%- endif -%}
