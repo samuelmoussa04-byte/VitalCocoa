@@ -112,7 +112,7 @@
           {%- if settings.ships_48h -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg>Ships in 48 hours</li>{%- endif -%}
         </ul>
         {{ form | payment_button }}
-        <div class="pays">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag: class: 'pay' }}{% endfor %}</div>
+        <div class="pays">{% for type in shop.enabled_payment_types %}{% unless type == 'paypal' %}{{ type | payment_type_svg_tag: class: 'pay' }}{% endunless %}{% endfor %}</div>
       </div>
     {%- endform -%}
 
