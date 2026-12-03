@@ -1,13 +1,17 @@
 {%- comment -%} Only reviews with consent on file are shown. {%- endcomment -%}
+{%- assign p = settings.main_product | default: collections.all.products.first -%}
 {%- for r in shop.metaobjects.customer_review.values -%}
   {%- if r.consent_on_file.value == true -%}
-    <figure class="card" style="margin:0">
-      {%- if r.rating.value >= 1 -%}<p aria-label="{{ r.rating.value }} out of 5">{% for i in (1..r.rating.value) %}★{% endfor %}</p>{%- endif -%}
-      <blockquote style="margin:0">{{ r.quote.value | escape }}</blockquote>
-      {%- if r.photo.value -%}{{ r.photo.value | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
-      <figcaption>{{ r.display_name.value | escape }}</figcaption>
-      {%- if r.original_brand.value == true and settings.old_brand_name != blank -%}<p class="fine">Reviewed under our previous name, {{ settings.old_brand_name | escape }}.</p>{%- endif -%}
-      {%- if r.incentivized.value == true -%}<p class="fine">Received a free or discounted product.</p>{%- endif -%}
+    <figure class="review">
+      {%- if r.photo.value -%}<div class="review__photo">{{ r.photo.value | image_url: width: 700 | image_tag: alt: '', loading: 'lazy' }}</div>{%- endif -%}
+      <div class="review__body">
+        {%- if r.rating.value >= 1 -%}<p class="review__stars" aria-label="{{ r.rating.value }} out of 5">{% for i in (1..r.rating.value) %}★{% endfor %}</p>{%- endif -%}
+        <figcaption>{{ r.display_name.value | escape }}</figcaption>
+        <blockquote>{{ r.quote.value | escape }}</blockquote>
+        {%- if r.original_brand.value == true and settings.old_brand_name != blank -%}<p class="fine">Reviewed under our previous name, {{ settings.old_brand_name | escape }}.</p>{%- endif -%}
+        {%- if r.incentivized.value == true -%}<p class="fine">Received a free or discounted product.</p>{%- endif -%}
+        {%- if p != blank -%}<a class="review__product" href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 100 | image_tag: alt: '', loading: 'lazy' }}{% endif %}<span>{{ p.title | escape }}<strong>{{ p.price | money }}</strong></span></a>{%- endif -%}
+      </div>
     </figure>
   {%- endif -%}
 {%- endfor -%}

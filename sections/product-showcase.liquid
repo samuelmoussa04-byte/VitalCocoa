@@ -1,0 +1,30 @@
+{%- assign p = settings.main_product | default: collections.all.products.first -%}
+<section class="sec" id="products">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <h2 class="h2">Our cocoa</h2>
+      <p class="lede">One tub, made to be your daily cup.</p>
+    </div>
+    <article class="show">
+      <div class="show__media">
+        <span class="chip chip--left">Daily cocoa</span>
+        <span class="chip chip--right">{{ settings.flavanol_mg }} mg flavanols</span>
+        {% render 'tub-image', product: p %}
+      </div>
+      <div class="show__body">
+        <h3 class="h3">VitalCocoa High-Flavanol Cocoa</h3>
+        <p>{{ settings.flavanol_mg }} mg of cocoa flavanols per serving, 0 g sugar and {{ settings.servings }} servings per tub.</p>
+        {%- if p != blank -%}
+          <p class="show__price">{{ p.price | money }}</p>
+          <a class="btn btn--blue btn--block btn--lift" href="{{ p.url }}">Shop now</a>
+        {%- else -%}
+          <p class="show__price">Available soon</p>
+        {%- endif -%}
+      </div>
+    </article>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Product card", "settings": [], "presets": [ { "name": "Product card" } ] }
+{% endschema %}

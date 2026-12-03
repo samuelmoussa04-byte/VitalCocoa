@@ -336,3 +336,15 @@
 document.querySelectorAll('[data-rv]').forEach(function (el) {
   el.addEventListener('click', function () { el.classList.toggle('is-paused'); });
 });
+
+/* ---------- review arrows ---------- */
+(function () {
+  'use strict';
+  document.querySelectorAll('[data-reviews]').forEach(function (track) {
+    var wrap = track.parentNode;
+    [['[data-reviews-prev]', -1], ['[data-reviews-next]', 1]].forEach(function (pair) {
+      var btn = wrap.querySelector(pair[0]);
+      if (btn) btn.addEventListener('click', function () { track.scrollBy({ left: pair[1] * track.clientWidth * 0.9, behavior: 'smooth' }); });
+    });
+  });
+})();

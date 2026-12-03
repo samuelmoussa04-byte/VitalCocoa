@@ -1,12 +1,18 @@
-<div class="trust-bar">
-  <ul class="trust">
-    <li>{{ settings.flavanol_mg }} mg cocoa flavanols per serving</li>
-    <li>0 g sugar</li>
-    <li>{{ settings.servings }} servings per tub</li>
-    <li>{{ settings.guarantee_days }}-day guarantee</li>
-    {%- if settings.non_alkalized_confirmed -%}<li>Made with non-alkalized cocoa</li>{%- endif -%}
-    {%- if settings.nothing_artificial_confirmed -%}<li>Nothing artificial</li>{%- endif -%}
-  </ul>
+{%- capture items -%}
+  <li>{{ settings.flavanol_mg }} mg cocoa flavanols per serving</li>
+  <li>0 g sugar</li>
+  <li>{{ settings.servings }} servings per tub</li>
+  <li>{{ settings.guarantee_days }}-day guarantee</li>
+  <li>Rich dark chocolate taste</li>
+  <li>Mix it into milk, coffee or a smoothie</li>
+  {%- if settings.non_alkalized_confirmed -%}<li>Made with non-alkalized cocoa</li>{%- endif -%}
+  {%- if settings.nothing_artificial_confirmed -%}<li>Nothing artificial</li>{%- endif -%}
+{%- endcapture -%}
+<div class="strip">
+  <div class="strip__track">
+    <ul>{{ items }}</ul>
+    <ul aria-hidden="true">{{ items }}</ul>
+  </div>
 </div>
 
 {% schema %}

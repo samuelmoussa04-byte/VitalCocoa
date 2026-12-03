@@ -2,27 +2,22 @@
 {%- assign mg = settings.flavanol_mg | append: '' -%}
 <section class="hero">
   <div class="wrap hero__grid">
-    <div>
+    <div class="hero__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: alt: section.settings.heading, loading: 'eager', fetchpriority: 'high' }}
+      {%- else -%}
+        {% render 'tub-image', product: p, eager: true %}
+      {%- endif -%}
+    </div>
+    <div class="hero__copy">
       <p class="kicker">{{ section.settings.eyebrow | escape }}</p>
-      <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+      <h1 class="h1">{{ section.settings.heading | escape }}{% if section.settings.highlight != blank %} <span class="underline">{{ section.settings.highlight | escape }}</span>{% endif %}</h1>
       <p class="lede">{{ section.settings.text | replace: '[mg]', mg | escape }}</p>
       <div class="hero__cta">
-        <a class="btn btn--blue btn--lg" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
-        {%- unless section.settings.to_buy_box -%}<a class="link" href="/pages/the-science">Why most cocoa falls short</a>{%- endunless -%}
+        <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
+        <a class="btn btn--white btn--lg btn--lift" href="/pages/the-science">Read the science</a>
       </div>
-      <p class="hero__note">{{ settings.guarantee_days }}-day guarantee on unopened tubs · 0 g sugar · {{ settings.servings }} servings{% if settings.ships_48h %} · Ships in 48 hours{% endif %}</p>
-    </div>
-    <div class="hero__photo-wrap">
-      <div class="photo photo--hero">
-        {%- if p.featured_image != blank -%}
-          {{ p.featured_image | image_url: width: 1400 | image_tag: alt: p.title, fetchpriority: 'high', loading: 'eager' }}
-        {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag }}
-        {%- endif -%}
-      </div>
-      {%- if section.settings.mug != blank -%}
-        <div class="photo">{{ section.settings.mug | image_url: width: 700 | image_tag: alt: 'A mug of cocoa', loading: 'lazy' }}</div>
-      {%- endif -%}
+      <p class="hero__note">{{ settings.guarantee_days }}-day guarantee on unopened tubs{% if settings.ships_48h %} · Ships in 48 hours{% endif %}</p>
     </div>
   </div>
 </section>
@@ -32,9 +27,10 @@
   "name": "Hero",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "High-flavanol cocoa" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Hot chocolate, with the flavanols left in." },
-    { "type": "textarea", "id": "text", "label": "Text", "info": "[mg] is replaced by the flavanol setting.", "default": "Most cocoa loses most of its flavanols in processing. VitalCocoa gives you [mg] mg in every serving, more than the daily amount used in the largest cocoa study ever run. It tastes like rich dark chocolate, with 0 g sugar. VitalCocoa was not part of that study." },
-    { "type": "image_picker", "id": "mug", "label": "Mug photo" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hot chocolate, with the" },
+    { "type": "text", "id": "highlight", "label": "Underlined end of heading", "default": "flavanols left in." },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "[mg] is replaced by the flavanol setting.", "default": "Most cocoa loses most of its flavanols in processing. VitalCocoa gives you [mg] mg in every serving, tastes like rich dark chocolate and has 0 g sugar." },
+    { "type": "image_picker", "id": "image", "label": "Hero photo" },
     { "type": "checkbox", "id": "to_buy_box", "label": "Button scrolls to the buy box on this page", "default": false }
   ],
   "presets": [ { "name": "Hero" } ]

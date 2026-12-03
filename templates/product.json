@@ -1,13 +1,15 @@
 {
   "sections": {
     "s1": { "type": "main-product", "settings": {} },
+    "strip": { "type": "trust-strip", "settings": {} },
+    "s7": { "type": "customer-reviews", "settings": {} },
     "s2": { "type": "problem-dutching", "settings": {} },
     "s3": { "type": "the-dose", "settings": {} },
+    "flav": { "type": "what-flavanols-do", "settings": {} },
     "s4": { "type": "how-it-works-steps", "settings": {} },
     "s5": { "type": "comparison-table", "settings": {} },
     "s6": { "type": "guarantee", "settings": {} },
-    "s7": { "type": "customer-reviews", "settings": {} },
     "s8": { "type": "faq-accordion", "settings": {} }
   },
-  "order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]
+  "order": ["s1", "strip", "s7", "s2", "s3", "flav", "s4", "s5", "s6", "s8"]
 }

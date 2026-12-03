@@ -1,0 +1,6 @@
+{%- comment -%} Product photo, with the bundled tub photo as fallback. Params: product, eager {%- endcomment -%}
+{%- if product.featured_image != blank -%}
+  {%- if eager -%}{{ product.featured_image | image_url: width: 1200 | image_tag: alt: product.title, loading: 'eager', fetchpriority: 'high' }}{%- else -%}{{ product.featured_image | image_url: width: 1000 | image_tag: alt: product.title, loading: 'lazy' }}{%- endif -%}
+{%- else -%}
+  <img src="{{ 'vitalcocoa-tub.jpg' | asset_url }}" width="1122" height="1402" alt="VitalCocoa high flavanol cocoa tub"{% unless eager %} loading="lazy"{% endunless %}>
+{%- endif -%}

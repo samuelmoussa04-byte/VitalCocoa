@@ -1,7 +1,17 @@
+{%- assign p = settings.main_product | default: collections.all.products.first -%}
 <section class="sec">
-  <div class="wrap narrow center">
-    <p><span class="seal">{{ settings.guarantee_days }}-day guarantee</span></p>
-    <p class="lede">{{ settings.guarantee_text | escape }}</p>
+  <div class="wrap split">
+    <div class="split__media">{% render 'tub-image', product: p %}</div>
+    <div>
+      <h2 class="h2">Try it with a <span class="underline">{{ settings.guarantee_days }}-day guarantee.</span></h2>
+      <p class="lede">{{ settings.guarantee_text | escape }}</p>
+      <p><a class="btn btn--blue btn--lg btn--lift" href="{% render 'product-url' %}">Shop VitalCocoa</a></p>
+      <ul class="ticksrow">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unopened tubs</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Full refund</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Secure checkout</li>
+      </ul>
+    </div>
   </div>
 </section>
 

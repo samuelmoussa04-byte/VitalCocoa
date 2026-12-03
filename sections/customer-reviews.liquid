@@ -1,10 +1,18 @@
 {%- capture list -%}{% render 'review-list' %}{%- endcapture -%}
 {%- assign list = list | strip -%}
-{%- if list != blank or section.blocks.size > 0 -%}
-<section class="sec">
+{%- if list != blank or section.blocks.size > 0 or request.design_mode -%}
+<section class="sec" id="reviews">
   <div class="wrap">
-    <h2 class="h2 center">Customer reviews</h2>
-    {%- if list != blank -%}<div class="grid-3">{{ list }}</div>{%- endif -%}
+    <div class="sec-head sec-head--center"><h2 class="h2">What our customers say</h2></div>
+    {%- if list != blank -%}
+      <div class="reviews" data-reviews>{{ list }}</div>
+      <div class="reviews__nav">
+        <button type="button" data-reviews-prev aria-label="Previous reviews">&larr;</button>
+        <button type="button" data-reviews-next aria-label="Next reviews">&rarr;</button>
+      </div>
+    {%- elsif section.blocks.size == 0 -%}
+      <p class="center fine">Only you see this note in the editor. Reviews appear here once you add them under Content, Metaobjects, Customer review, with consent on file checked.</p>
+    {%- endif -%}
     {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
   </div>
 </section>

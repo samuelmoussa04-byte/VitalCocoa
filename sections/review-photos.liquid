@@ -1,0 +1,20 @@
+{%- capture photos -%}
+  {%- for r in shop.metaobjects.customer_review.values -%}
+    {%- if r.consent_on_file.value == true and r.photo.value != blank -%}
+      <div class="photos__item">{{ r.photo.value | image_url: width: 600 | image_tag: alt: r.display_name.value, loading: 'lazy' }}</div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign photos = photos | strip -%}
+{%- if photos != blank -%}
+<section class="sec">
+  <div class="wrap narrow">
+    <div class="sec-head sec-head--center"><h2 class="h2">From our customers</h2></div>
+    <div class="photos">{{ photos }}</div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Customer photos", "settings": [], "presets": [ { "name": "Customer photos" } ] }
+{% endschema %}

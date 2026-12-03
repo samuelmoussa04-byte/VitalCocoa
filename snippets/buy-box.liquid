@@ -24,7 +24,7 @@
           {{ media.preview_image | image_url: width: 1400 | image_tag: alt: product.title, loading: 'lazy' }}
         </div>
       {%- else -%}
-        <div data-slide="0">{{ 'product-1' | placeholder_svg_tag }}</div>
+        <div data-slide="0">{% render 'tub-image', product: product %}</div>
       {%- endfor -%}
     </div>
     {%- if product.media.size > 1 -%}
@@ -42,7 +42,13 @@
     <p class="buy__sub">{{ settings.flavanol_mg }} mg cocoa flavanols · {{ settings.servings }} servings · 0 g sugar{% if settings.caffeine_mg != blank %} · {{ settings.caffeine_mg | escape }} mg caffeine{% endif %}</p>
     {%- if settings.non_alkalized_confirmed -%}<p>Made with non-alkalized cocoa</p>{%- endif -%}
     {%- if settings.nothing_artificial_confirmed -%}<p>Nothing artificial</p>{%- endif -%}
-    {%- if product.description != blank -%}<div class="rte">{{ product.description }}</div>{% render 'fda-footnote' %}{%- endif -%}
+    <p class="buy__lede">Most cocoa loses most of its flavanols in processing. VitalCocoa gives you {{ settings.flavanol_mg }} mg in every serving and tastes like rich dark chocolate.</p>
+    <ul class="buy__checks">
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.flavanol_mg }} mg flavanols</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>0 g sugar</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Supports healthy blood flow*</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.servings }} servings</li>
+    </ul>
 
     {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
 
@@ -61,7 +67,7 @@
       {%- endif -%}
 
       {%- unless section.settings.app_replaces_selector -%}
-        <fieldset class="fieldset"{% if product.variants.size == 1 %} hidden{% endif %}>
+        <fieldset class="fieldset">
           <legend>Choose your tubs</legend>
           <div class="packs">
             {%- for v in product.variants -%}
@@ -93,18 +99,25 @@
         <button class="btn btn--blue btn--lg btn--block" type="submit" name="add"{% unless selected.available %} disabled{% endunless %}>
           <span data-atc-label>{% if selected.available %}Add to cart — {{ selected.price | money }}{% else %}Sold out{% endif %}</span>
         </button>
-        <p class="atc__terms">{{ settings.guarantee_days }}-day guarantee · Secure checkout{% if settings.ships_48h %} · Ships in 48 hours{% endif %}</p>
+        <ul class="ticksrow ticksrow--center">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.guarantee_days }}-day guarantee</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Secure checkout</li>
+          {%- if settings.ships_48h -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg>Ships in 48 hours</li>{%- endif -%}
+        </ul>
         {{ form | payment_button }}
+        <div class="pays">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag: class: 'pay' }}{% endfor %}</div>
       </div>
     {%- endform -%}
 
     <div class="drawers">
-      <details class="drawer"><summary>What's inside</summary><div class="drawer__body"><p>{{ settings.flavanol_mg }} mg of cocoa flavanols per serving and 0 g sugar. See the Supplement Facts panel in the photos for the full label.</p></div></details>
+      {%- if product.description != blank -%}<details class="drawer"><summary>About this cocoa</summary><div class="drawer__body rte">{{ product.description }}</div></details>{%- endif -%}
+      <details class="drawer"><summary>What's inside</summary><div class="drawer__body"><p>{{ settings.flavanol_mg }} mg of cocoa flavanols per serving and 0 g sugar. See the Supplement Facts panel on the tub for the full label.</p></div></details>
       <details class="drawer"><summary>How to use</summary><div class="drawer__body"><p>{{ settings.serving_directions | escape }}</p><p>Add honey, maple syrup or monk fruit if you like it sweeter.</p></div></details>
       {%- if settings.show_lab_results -%}<details class="drawer"><summary>Lab results</summary><div class="drawer__body"><p><a href="/pages/batch-results">See the results for each batch.</a></p></div></details>{%- endif -%}
       <details class="drawer"><summary>Shipping and returns</summary><div class="drawer__body"><p>{% if settings.ships_48h %}Ships in 48 hours.{% else %}Orders ship from the US with tracking.{% endif %}</p><p>{{ settings.guarantee_text | escape }}</p></div></details>
       <details class="drawer"><summary>Safety</summary><div class="drawer__body"><p>Consult your doctor before use if you are pregnant, nursing, taking medication (especially blood thinners or blood pressure medication), or have a medical condition.</p></div></details>
     </div>
+    {% render 'fda-footnote' %}
   </div>
 </div>
 

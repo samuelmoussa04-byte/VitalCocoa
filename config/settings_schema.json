@@ -10,14 +10,14 @@
   {
     "name": "Design",
     "settings": [
-      { "type": "color", "id": "color_page", "label": "Page background", "default": "#F7F1E8" },
+      { "type": "color", "id": "color_page", "label": "Page background", "default": "#F8F5F0" },
       { "type": "color", "id": "color_surface", "label": "Surface", "default": "#FFFCF7" },
       { "type": "color", "id": "color_text", "label": "Text", "default": "#2B1A14" },
       { "type": "color", "id": "color_text_muted", "label": "Muted text", "default": "#6E5A4C" },
       { "type": "color", "id": "color_accent", "label": "Accent", "default": "#7A3E26" },
       { "type": "color", "id": "color_accent_deep", "label": "Deep accent", "default": "#45271D" },
       { "type": "color", "id": "color_savings", "label": "Savings gold", "default": "#C2A15A" },
-      { "type": "checkbox", "id": "use_display_font", "label": "Use Cormorant Garamond for large headings", "default": true },
+      { "type": "checkbox", "id": "use_display_font", "label": "Use Cormorant Garamond for large headings", "default": false },
       { "type": "image_picker", "id": "favicon", "label": "Favicon" },
       { "type": "image_picker", "id": "share_image", "label": "Social sharing image" }
     ]

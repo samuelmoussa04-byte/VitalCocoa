@@ -2,6 +2,10 @@
   "sections": {
     "s1": { "type": "hero", "settings": {} },
     "s2": { "type": "trust-strip", "settings": {} },
+    "photos": { "type": "review-photos", "settings": {} },
+    "show": { "type": "product-showcase", "settings": {} },
+    "nums": { "type": "stats-row", "settings": {} },
+    "std": { "type": "standard", "settings": {} },
     "s3": { "type": "problem-dutching", "settings": {} },
     "s4": { "type": "the-dose", "settings": {} },
     "s5": { "type": "what-flavanols-do", "settings": {} },
@@ -9,10 +13,10 @@
     "s7": { "type": "how-it-works-steps", "settings": {} },
     "s8": { "type": "ritual-gallery", "settings": {} },
     "s9": { "type": "comparison-table", "settings": {} },
-    "s10": { "type": "guarantee", "settings": {} },
     "s11": { "type": "customer-reviews", "settings": {} },
+    "s10": { "type": "guarantee", "settings": {} },
     "s12": { "type": "faq-accordion", "settings": {} },
     "s13": { "type": "email-capture", "settings": {} }
   },
-  "order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13"]
+  "order": ["s1", "s2", "photos", "show", "nums", "std", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s11", "s10", "s12", "s13"]
 }

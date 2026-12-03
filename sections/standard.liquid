@@ -1,0 +1,27 @@
+{%- assign p = settings.main_product | default: collections.all.products.first -%}
+<section class="sec">
+  <div class="wrap split">
+    <div class="split__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: alt: 'VitalCocoa', loading: 'lazy' }}
+      {%- else -%}
+        {% render 'tub-image', product: p %}
+      {%- endif -%}
+    </div>
+    <div>
+      <p class="kicker">The VitalCocoa standard</p>
+      <h2 class="h2">We tell you the flavanol number.</h2>
+      <p class="lede">Most cocoa does not list how many flavanols are left in it. VitalCocoa puts the amount per serving up front, so you know what is in your cup.</p>
+      <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.flavanol_mg }} mg of cocoa flavanols per serving</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>0 g sugar, sweeten it your way</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.servings }} servings in every tub</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.guarantee_days }}-day guarantee on unopened tubs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Our standard", "settings": [ { "type": "image_picker", "id": "image", "label": "Photo" } ], "presets": [ { "name": "Our standard" } ] }
+{% endschema %}
