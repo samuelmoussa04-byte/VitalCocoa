@@ -18,7 +18,7 @@
         <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
         <a class="btn btn--white btn--lg btn--lift" href="/pages/the-science">Read the science</a>
       </div>
-      <p class="hero__note">{{ settings.guarantee_days }}-day guarantee on unopened tubs{% if settings.ships_48h %} · Ships in 48 hours{% endif %}</p>
+      <p class="hero__note">{{ settings.servings }} servings per tub · <a href="/pages/faq">{{ settings.guarantee_days }}-day guarantee</a>{% if settings.ships_48h %} · Ships in 48 hours{% endif %}</p>
     </div>
   </div>
 </section>
@@ -28,9 +28,9 @@
   "name": "Hero",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "High-flavanol cocoa" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Hot chocolate, with the" },
-    { "type": "text", "id": "highlight", "label": "Underlined end of heading", "default": "health left in." },
-    { "type": "textarea", "id": "explainer", "label": "Line under the heading", "default": "The health we mean is flavanols: natural plant compounds in cocoa beans that support healthy blood flow and circulation.*" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Rich hot chocolate, with the" },
+    { "type": "text", "id": "highlight", "label": "Underlined end of heading", "default": "good stuff left in." },
+    { "type": "textarea", "id": "explainer", "label": "Line under the heading", "default": "The good stuff is cocoa flavanols, natural plant compounds that support healthy blood flow and circulation.*" },
     { "type": "textarea", "id": "text", "label": "Text", "info": "[mg] is replaced by the flavanol setting.", "default": "Most cocoa loses most of its flavanols in processing. VitalCocoa gives you [mg] mg in every serving, tastes like rich dark chocolate and has 0 g sugar." },
     { "type": "image_picker", "id": "image", "label": "Hero photo" },
     { "type": "checkbox", "id": "to_buy_box", "label": "Button scrolls to the buy box on this page", "default": false }
