@@ -10,7 +10,7 @@ Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sectio
 | Cocoa flavanols | 600 mg per serving | From the facts panel. Theme setting `flavanol_mg`, default 600 |
 | Servings | 25 per tub | Setting `servings`, default 25 |
 | Sugar | 0 g | On the tub |
-| Serving directions | `{{SERVING_DIRECTIONS}}` | Label says 4 scoops per serving; owner must confirm. Default text: "Add one serving to 8–10 oz of hot or cold milk, coffee or a smoothie." |
+| Serving directions | `{{SERVING_DIRECTIONS}}` | Label says 4 scoops per serving; owner must confirm. Default text: "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie." |
 | Caffeine | `{{CAFFEINE_MG}}` | Unknown. Hide any caffeine line while the setting is blank |
 | Guarantee | 60 days, unopened tubs only | "If VitalCocoa isn't for you, send back any unopened tubs within 60 days for a full refund." |
 | Shipping speed | "Ships in 48 hours" | Only if setting `ships_48h` is on (default off) |
