@@ -10,7 +10,7 @@
           <div class="chart__head"><h3>{{ section.settings.chart_title | escape }}</h3><span>Illustrative</span></div>
           <svg viewBox="0 0 560 300" style="color: var(--cobalt)" role="img" aria-label="Illustrative chart: NAD+ levels are high at age 20 and fall steadily through age 70.">
             <defs>
-              <linearGradient id="mynrg-area-{{ section.id }}" x1="0" x2="0" y1="0" y2="1">
+              <linearGradient id="vitalcocoa-area-{{ section.id }}" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0" stop-color="currentColor" stop-opacity=".22"/>
                 <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
               </linearGradient>
@@ -24,7 +24,7 @@
             <text x="0" y="46" fill="#868A93" style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:600">Higher</text>
             <text x="0" y="254" fill="#868A93" style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:600">Lower</text>
             <g style="color: var(--cobalt)">
-              <path d="M60 62 C100 72 200 118 252 140 S390 190 444 198 S520 212 540 214 L540 250 L60 250 Z" fill="url(#mynrg-area-{{ section.id }})"/>
+              <path d="M60 62 C100 72 200 118 252 140 S390 190 444 198 S520 212 540 214 L540 250 L60 250 Z" fill="url(#vitalcocoa-area-{{ section.id }})"/>
               <path d="M60 62 C100 72 200 118 252 140 S390 190 444 198 S520 212 540 214" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
               <line x1="108" x2="108" y1="80" y2="250" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 5"/>
               <line x1="300" x2="300" y1="158" y2="250" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 5"/>
@@ -91,7 +91,7 @@
       "blocks": [
         { "type": "step", "settings": { "title": "Your cells run on NAD+", "text": "NAD+ is a coenzyme found in every cell. Your cells use it to turn food into usable energy." } },
         { "type": "step", "settings": { "title": "Levels drop as you age", "text": "Studies in people show lower NAD+ in older adults. Researchers point to an enzyme called CD38, which uses up more NAD+ as inflammation rises." } },
-        { "type": "step", "settings": { "title": "MyNrg supports your levels, daily", "text": "One morning routine that supports healthy NAD+ levels and cellular energy.* Sleep, movement and less inflammation help too.", "highlight": true } }
+        { "type": "step", "settings": { "title": "VitalCocoa supports your wellness, daily", "text": "One daily routine that supports natural wellness and antioxidant health.* Sleep, movement and less inflammation help too.", "highlight": true } }
       ]
     }
   ],

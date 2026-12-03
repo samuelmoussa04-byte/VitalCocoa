@@ -14,7 +14,7 @@
                 {%- if item.image -%}
                   {{ item.image | image_url: width: 240 | image_tag: alt: item.product.title, loading: 'lazy' }}
                 {%- else -%}
-                  <img src="{{ 'mynrg-top-120.png' | asset_url }}" alt="{{ item.product.title | escape }}" width="88" height="88" loading="lazy">
+                  <img src="{{ 'vitalcocoa-product-120.png' | asset_url }}" alt="{{ item.product.title | escape }}" width="88" height="88" loading="lazy">
                 {%- endif -%}
               </a>
               <div>
@@ -60,7 +60,7 @@
     { "type": "text", "id": "note", "label": "Note under subtotal", "default": "Shipping and taxes are calculated at checkout. 30-day money-back guarantee." },
     { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Check out" },
     { "type": "text", "id": "empty_text", "label": "Empty cart text", "default": "Your cart is empty." },
-    { "type": "text", "id": "empty_button", "label": "Empty cart button", "default": "Shop MyNrg" },
+    { "type": "text", "id": "empty_button", "label": "Empty cart button", "default": "Shop VitalCocoa" },
     { "type": "text", "id": "empty_link", "label": "Empty cart button link", "default": "/#shop" }
   ]
 }

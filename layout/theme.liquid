@@ -26,7 +26,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Caveat:wght@600;700&display=swap">
 
-    {{ 'mynrg.css' | asset_url | stylesheet_tag }}
 
     <style>
       :root {
@@ -50,7 +49,7 @@
     {% render 'halloween-decor' %}
 
     {% sections 'header-group' %}
-    {% render 'first-order-popup' %}
+    
 
     <main id="MainContent" role="main" tabindex="-1">
       {{ content_for_layout }}
@@ -58,6 +57,5 @@
 
     {% sections 'footer-group' %}
 
-    <script src="{{ 'mynrg.js' | asset_url }}" defer></script>
   </body>
 </html>

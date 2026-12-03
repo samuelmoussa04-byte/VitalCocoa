@@ -22,7 +22,7 @@
                   {%- if top_img != blank -%}
                     {{ top_img | image_url: width: 1000 | image_tag: class: 'scene__bottle', alt: '', loading: 'lazy' }}
                   {%- else -%}
-                    <img class="scene__bottle" src="{{ 'mynrg-top-120.png' | asset_url }}" alt="" width="1400" height="1400" loading="lazy">
+                    <img class="scene__bottle" src="{{ 'vitalcocoa-product-120.png' | asset_url }}" alt="" width="1400" height="1400" loading="lazy">
                   {%- endif -%}
                   <div class="sticky-note"><b>{{ block.settings.scene_text_1 | escape }}</b><span><u>{{ block.settings.scene_text_2 | escape }}</u></span></div>
                 </div>
@@ -32,7 +32,7 @@
                     {%- if front_img != blank -%}
                       {{ front_img | image_url: width: 1000 | image_tag: alt: '', loading: 'lazy' }}
                     {%- else -%}
-                      <img src="{{ 'mynrg-front-120.png' | asset_url }}" alt="" width="1400" height="1400" loading="lazy">
+                      <img src="{{ 'vitalcocoa-bottle-120.png' | asset_url }}" alt="" width="1400" height="1400" loading="lazy">
                     {%- endif -%}
                   </div>
                   <div class="cal">
@@ -55,7 +55,7 @@
                         {%- if top_img != blank -%}
                           {{ top_img | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}
                         {%- else -%}
-                          <img src="{{ 'mynrg-top-120.png' | asset_url }}" alt="" width="90" height="90" loading="lazy">
+                          <img src="{{ 'vitalcocoa-product-120.png' | asset_url }}" alt="" width="90" height="90" loading="lazy">
                         {%- endif -%}
                         <div><b>{{ block.settings.scene_text_1 | escape }}</b><span>{{ block.settings.scene_text_2 | escape }}</span></div>
                       </div>
@@ -84,7 +84,7 @@
   "tag": "div",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Small label", "default": "Why MyNrg" },
+    { "type": "text", "id": "kicker", "label": "Small label", "default": "Why VitalCocoa" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Made for the afternoon. Taken at breakfast." },
     { "type": "header", "content": "Bottle photos used in the scenes" },
     { "type": "image_picker", "id": "photo_top", "label": "Top-down bottle photo", "info": "If empty, the built-in photo is used." },
@@ -121,7 +121,7 @@
       "name": "Why cards",
       "blocks": [
         { "type": "card", "settings": { "scene": "morning" } },
-        { "type": "card", "settings": { "scene": "afternoon", "scene_text_1": "Q4 planning", "scene_text_2": "3:00 – 4:00 PM", "title": "Built around 3pm.", "text": "Your cells use NAD+ to turn food into energy.* MyNrg is daily support for the part of the day that drags the most." } },
+        { "type": "card", "settings": { "scene": "afternoon", "scene_text_1": "Afternoon ritual", "scene_text_2": "Any time", "title": "Your daily wellness ritual.", "text": "Rich in natural flavanols for antioxidant support.* VitalCocoa is your daily cocoa ritual for natural wellness." } },
         { "type": "card", "settings": { "scene": "cancel", "scene_text_1": "NAD+ Resveratrol", "scene_text_2": "Every 3 weeks", "title": "No strings.", "text": "Buy one bottle and you're done. If you choose to subscribe, cancelling is one click in your account." } }
       ]
     }
