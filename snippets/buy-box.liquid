@@ -39,6 +39,7 @@
   <div class="buy">
     {%- for block in section.blocks -%}{%- if block.type == 'rating_slot' -%}<div {{ block.shopify_attributes }}>{{ block.settings.code }}</div>{%- endif -%}{%- endfor -%}
     <h1 class="buy__title">{{ product.title | escape }}</h1>
+    {%- if settings.customer_proof != blank -%}<p class="proof">{{ settings.customer_proof | escape }}</p>{%- endif -%}
     <p class="buy__sub">{{ settings.flavanol_mg }} mg cocoa flavanols · {{ settings.servings }} servings · 0 g sugar{% if settings.caffeine_mg != blank %} · {{ settings.caffeine_mg | escape }} mg caffeine{% endif %}</p>
     {%- if settings.non_alkalized_confirmed -%}<p>Made with non-alkalized cocoa</p>{%- endif -%}
     {%- if settings.nothing_artificial_confirmed -%}<p>Nothing artificial</p>{%- endif -%}

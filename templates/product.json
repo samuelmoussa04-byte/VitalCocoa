@@ -5,7 +5,7 @@
     "s7": { "type": "customer-reviews", "settings": {} },
     "s2": { "type": "problem-dutching", "settings": {} },
     "s3": { "type": "the-dose", "settings": {} },
-    "flav": { "type": "what-flavanols-do", "settings": {} },
+    "flav": { "type": "flavanol-guide", "settings": {} },
     "s4": { "type": "how-it-works-steps", "settings": {} },
     "s5": { "type": "comparison-table", "settings": {} },
     "s6": { "type": "guarantee", "settings": {} },

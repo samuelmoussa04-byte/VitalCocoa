@@ -18,7 +18,7 @@
         <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
         <a class="btn btn--white btn--lg btn--lift" href="/pages/the-science">Read the science</a>
       </div>
-      <p class="hero__note">{{ settings.servings }} servings per tub · <a href="/pages/faq">{{ settings.guarantee_days }}-day guarantee</a>{% if settings.ships_48h %} · Ships in 48 hours{% endif %}</p>
+      {%- if settings.customer_proof != blank -%}<p class="proof">{{ settings.customer_proof | escape }}</p>{%- endif -%}
     </div>
   </div>
 </section>
