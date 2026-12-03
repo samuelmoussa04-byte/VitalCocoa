@@ -118,7 +118,6 @@
       <details class="drawer"><summary>Shipping and returns</summary><div class="drawer__body"><p>{% if settings.ships_48h %}Ships in 48 hours.{% else %}Orders ship with tracking.{% endif %}</p><p>{{ settings.guarantee_text | escape }}</p></div></details>
       <details class="drawer"><summary>Safety</summary><div class="drawer__body"><p>Consult your doctor before use if you are pregnant, nursing, taking medication (especially blood thinners or blood pressure medication), or have a medical condition.</p></div></details>
     </div>
-    {% render 'fda-footnote' %}
   </div>
 </div>
 
