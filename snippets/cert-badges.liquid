@@ -1,13 +1,65 @@
 {%- comment -%}
   Certification badges. Each one is turned on or off in Theme settings > Certifications.
   Usage: {% render 'cert-badges', style: 'tiles' %}
-  Styles: 'tiles' (bordered three-up row, light backgrounds) or 'footer' (chips on the dark footer).
+  Styles: 'tiles' (bordered three-up row, light backgrounds) or 'seals' (round seal badges, used once per page in the footer).
   The scrolling strip lists the same badges inline in sections/trust-strip.liquid.
+  Seals never use the FDA logo, the word "approved" or a US flag (see CLAUDE.md).
 {%- endcomment -%}
 {%- if settings.cert_lab_tested or settings.cert_gmp or settings.cert_fda_registered -%}
-  <ul class="certs certs--{{ style | default: 'tiles' }}" aria-label="Certifications">
-    {%- if settings.cert_lab_tested -%}<li><svg aria-hidden="true"><use href="#i-lab"/></svg><span>Third-party lab tested</span></li>{%- endif -%}
-    {%- if settings.cert_gmp -%}<li><svg aria-hidden="true"><use href="#i-gmp"/></svg><span>GMP-certified facility</span></li>{%- endif -%}
-    {%- if settings.cert_fda_registered -%}<li><svg aria-hidden="true"><use href="#i-facility"/></svg><span>FDA-registered facility</span></li>{%- endif -%}
-  </ul>
+  {%- if style == 'seals' -%}
+    {%- capture seal_frame -%}
+      <circle class="cert-seal__face" cx="60" cy="60" r="58"/>
+      <circle class="cert-seal__line" cx="60" cy="60" r="55"/>
+      <circle class="cert-seal__line" cx="60" cy="60" r="40"/>
+      <circle class="cert-seal__disc" cx="60" cy="60" r="37"/>
+      <path class="cert-seal__star" transform="translate(12.5 60)" d="M0,-3.4L.82,-1.13L3.23,-1.05L1.33,.43L2,2.75L0,1.4L-2,2.75L-1.33,.43L-3.23,-1.05L-.82,-1.13Z"/>
+      <path class="cert-seal__star" transform="translate(107.5 60)" d="M0,-3.4L.82,-1.13L3.23,-1.05L1.33,.43L2,2.75L0,1.4L-2,2.75L-1.33,.43L-3.23,-1.05L-.82,-1.13Z"/>
+    {%- endcapture -%}
+    <ul class="certs certs--seals" aria-label="Certifications">
+      {%- if settings.cert_lab_tested -%}
+        <li>
+          <svg class="cert-seal" viewBox="0 0 120 120" role="img" aria-label="Third-party lab tested">
+            {{ seal_frame }}
+            <path id="SealTopLab" d="M15.7 60A44.3 44.3 0 0 1 104.3 60" fill="none"/>
+            <path id="SealBottomLab" d="M9.3 60A50.7 50.7 0 0 0 110.7 60" fill="none"/>
+            <text class="cert-seal__ring"><textPath href="#SealTopLab" startOffset="50%" text-anchor="middle">THIRD PARTY</textPath></text>
+            <text class="cert-seal__ring"><textPath href="#SealBottomLab" startOffset="50%" text-anchor="middle">LAB TESTED</textPath></text>
+            <use class="cert-seal__icon" href="#i-lab" x="39" y="37" width="42" height="42"/>
+          </svg>
+        </li>
+      {%- endif -%}
+      {%- if settings.cert_gmp -%}
+        <li>
+          <svg class="cert-seal" viewBox="0 0 120 120" role="img" aria-label="Made in a GMP-certified facility">
+            {{ seal_frame }}
+            <path id="SealTopGmp" d="M15.7 60A44.3 44.3 0 0 1 104.3 60" fill="none"/>
+            <path id="SealBottomGmp" d="M9.3 60A50.7 50.7 0 0 0 110.7 60" fill="none"/>
+            <text class="cert-seal__ring cert-seal__ring--long"><textPath href="#SealTopGmp" startOffset="50%" text-anchor="middle">GOOD MANUFACTURING</textPath></text>
+            <text class="cert-seal__ring"><textPath href="#SealBottomGmp" startOffset="50%" text-anchor="middle">PRACTICE</textPath></text>
+            <text class="cert-seal__mark" x="60" y="64" text-anchor="middle">GMP</text>
+            <text class="cert-seal__sub" x="60" y="77" text-anchor="middle">CERTIFIED</text>
+          </svg>
+        </li>
+      {%- endif -%}
+      {%- if settings.cert_fda_registered -%}
+        <li>
+          <svg class="cert-seal" viewBox="0 0 120 120" role="img" aria-label="Made in an FDA-registered facility">
+            {{ seal_frame }}
+            <path id="SealTopFda" d="M15.7 60A44.3 44.3 0 0 1 104.3 60" fill="none"/>
+            <path id="SealBottomFda" d="M9.3 60A50.7 50.7 0 0 0 110.7 60" fill="none"/>
+            <text class="cert-seal__ring"><textPath href="#SealTopFda" startOffset="50%" text-anchor="middle">MADE IN AN</textPath></text>
+            <text class="cert-seal__ring"><textPath href="#SealBottomFda" startOffset="50%" text-anchor="middle">FACILITY</textPath></text>
+            <text class="cert-seal__mark" x="60" y="64" text-anchor="middle">FDA</text>
+            <text class="cert-seal__sub" x="60" y="77" text-anchor="middle">REGISTERED</text>
+          </svg>
+        </li>
+      {%- endif -%}
+    </ul>
+  {%- else -%}
+    <ul class="certs certs--{{ style | default: 'tiles' }}" aria-label="Certifications">
+      {%- if settings.cert_lab_tested -%}<li><svg aria-hidden="true"><use href="#i-lab"/></svg><span>Third-party lab tested</span></li>{%- endif -%}
+      {%- if settings.cert_gmp -%}<li><svg aria-hidden="true"><use href="#i-gmp"/></svg><span>GMP-certified facility</span></li>{%- endif -%}
+      {%- if settings.cert_fda_registered -%}<li><svg aria-hidden="true"><use href="#i-facility"/></svg><span>FDA-registered facility</span></li>{%- endif -%}
+    </ul>
+  {%- endif -%}
 {%- endif -%}

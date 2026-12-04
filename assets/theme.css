@@ -838,7 +838,16 @@ a.announce__pill { text-decoration: none; margin: 0; }
 .certs--tiles li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px; text-align: center; font-size: 13px; font-weight: 650; line-height: 1.3; }
 .certs--tiles li + li { border-left: 1px solid var(--line); }
 .certs--tiles svg { width: 26px; height: 26px; color: var(--accent); }
-.ftr .certs--footer { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-.certs--footer li { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1px solid rgba(255, 252, 247, .22); border-radius: var(--r-pill); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.certs--footer svg { width: 20px; height: 20px; color: var(--savings); }
-@media (max-width: 600px) { .certs--tiles li { padding: 12px 6px; font-size: 12px; } .certs--tiles svg { width: 22px; height: 22px; } .certs--footer li { font-size: 11.5px; } }
+.ftr .certs--seals { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
+.cert-seal { display: block; width: 108px; height: 108px; color: var(--savings); }
+.cert-seal text { font-family: var(--f-sans); font-weight: 700; fill: currentColor; }
+.cert-seal .cert-seal__ring { font-size: 9.5px; letter-spacing: .1em; }
+.cert-seal .cert-seal__ring--long { font-size: 7.6px; letter-spacing: .05em; }
+.cert-seal .cert-seal__mark { font-size: 25px; font-weight: 800; letter-spacing: .02em; fill: var(--accent-deep); }
+.cert-seal .cert-seal__sub { font-size: 7px; letter-spacing: .14em; fill: var(--accent); }
+.cert-seal__face { fill: var(--accent-deep); }
+.cert-seal__line { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.cert-seal__disc { fill: var(--surface); }
+.cert-seal__star { fill: currentColor; }
+.cert-seal__icon { color: var(--accent-deep); }
+@media (max-width: 600px) { .certs--tiles li { padding: 12px 6px; font-size: 12px; } .certs--tiles svg { width: 22px; height: 22px; } .cert-seal { width: 92px; height: 92px; } }
