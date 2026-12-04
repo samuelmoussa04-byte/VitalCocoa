@@ -3,7 +3,7 @@
   Usage: {% render 'cert-badges', style: 'tiles' %}
   Styles: 'tiles' (bordered three-up row, light backgrounds) or 'seals' (round seal badges, used once per page in the footer).
   The scrolling strip lists the same badges inline in sections/trust-strip.liquid.
-  Seals never use the FDA logo, the word "approved" or a US flag (see CLAUDE.md).
+  Seals never use the FDA logo or the word "approved" (see CLAUDE.md).
 {%- endcomment -%}
 {%- if settings.cert_lab_tested or settings.cert_gmp or settings.cert_fda_registered -%}
   {%- if style == 'seals' -%}
@@ -24,7 +24,9 @@
             <path id="SealBottomLab" d="M9.3 60A50.7 50.7 0 0 0 110.7 60" fill="none"/>
             <text class="cert-seal__ring"><textPath href="#SealTopLab" startOffset="50%" text-anchor="middle">THIRD PARTY</textPath></text>
             <text class="cert-seal__ring"><textPath href="#SealBottomLab" startOffset="50%" text-anchor="middle">LAB TESTED</textPath></text>
-            <use class="cert-seal__icon" href="#i-lab" x="39" y="37" width="42" height="42"/>
+            <clipPath id="SealFlagClip"><circle cx="60" cy="60" r="37"/></clipPath>
+            <g clip-path="url(#SealFlagClip)"><rect x="23" y="23" width="74" height="74" fill="#FFFCF7"/><rect x="23" y="23.00" width="74" height="5.69" fill="#B22234"/><rect x="23" y="34.38" width="74" height="5.69" fill="#B22234"/><rect x="23" y="45.77" width="74" height="5.69" fill="#B22234"/><rect x="23" y="57.15" width="74" height="5.69" fill="#B22234"/><rect x="23" y="68.54" width="74" height="5.69" fill="#B22234"/><rect x="23" y="79.92" width="74" height="5.69" fill="#B22234"/><rect x="23" y="91.31" width="74" height="5.69" fill="#B22234"/><rect x="23" y="23" width="38" height="39.85" fill="#3C3B6E"/><g fill="#FFFCF7"><circle cx="26.2" cy="27.0" r=".8"/><circle cx="32.5" cy="27.0" r=".8"/><circle cx="38.8" cy="27.0" r=".8"/><circle cx="45.2" cy="27.0" r=".8"/><circle cx="51.5" cy="27.0" r=".8"/><circle cx="57.8" cy="27.0" r=".8"/><circle cx="29.3" cy="31.0" r=".8"/><circle cx="35.7" cy="31.0" r=".8"/><circle cx="42.0" cy="31.0" r=".8"/><circle cx="48.3" cy="31.0" r=".8"/><circle cx="54.7" cy="31.0" r=".8"/><circle cx="26.2" cy="35.0" r=".8"/><circle cx="32.5" cy="35.0" r=".8"/><circle cx="38.8" cy="35.0" r=".8"/><circle cx="45.2" cy="35.0" r=".8"/><circle cx="51.5" cy="35.0" r=".8"/><circle cx="57.8" cy="35.0" r=".8"/><circle cx="29.3" cy="38.9" r=".8"/><circle cx="35.7" cy="38.9" r=".8"/><circle cx="42.0" cy="38.9" r=".8"/><circle cx="48.3" cy="38.9" r=".8"/><circle cx="54.7" cy="38.9" r=".8"/><circle cx="26.2" cy="42.9" r=".8"/><circle cx="32.5" cy="42.9" r=".8"/><circle cx="38.8" cy="42.9" r=".8"/><circle cx="45.2" cy="42.9" r=".8"/><circle cx="51.5" cy="42.9" r=".8"/><circle cx="57.8" cy="42.9" r=".8"/><circle cx="29.3" cy="46.9" r=".8"/><circle cx="35.7" cy="46.9" r=".8"/><circle cx="42.0" cy="46.9" r=".8"/><circle cx="48.3" cy="46.9" r=".8"/><circle cx="54.7" cy="46.9" r=".8"/><circle cx="26.2" cy="50.9" r=".8"/><circle cx="32.5" cy="50.9" r=".8"/><circle cx="38.8" cy="50.9" r=".8"/><circle cx="45.2" cy="50.9" r=".8"/><circle cx="51.5" cy="50.9" r=".8"/><circle cx="57.8" cy="50.9" r=".8"/><circle cx="29.3" cy="54.9" r=".8"/><circle cx="35.7" cy="54.9" r=".8"/><circle cx="42.0" cy="54.9" r=".8"/><circle cx="48.3" cy="54.9" r=".8"/><circle cx="54.7" cy="54.9" r=".8"/><circle cx="26.2" cy="58.9" r=".8"/><circle cx="32.5" cy="58.9" r=".8"/><circle cx="38.8" cy="58.9" r=".8"/><circle cx="45.2" cy="58.9" r=".8"/><circle cx="51.5" cy="58.9" r=".8"/><circle cx="57.8" cy="58.9" r=".8"/></g></g>
+            <circle class="cert-seal__line" cx="60" cy="60" r="37"/>
           </svg>
         </li>
       {%- endif -%}

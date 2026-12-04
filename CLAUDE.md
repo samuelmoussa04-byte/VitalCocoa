@@ -15,7 +15,7 @@ Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sectio
 | Guarantee | 60 days, unopened tubs only | "If VitalCocoa isn't for you, send back any unopened tubs within 60 days for a full refund." |
 | Shipping speed | "Ships in 48 hours" | Only if setting `ships_48h` is on (default off) |
 | Prices | `{{PRICE_1}}`, `{{PRICE_3}}`, `{{PRICE_6}}` | Pending. Pull real prices from product variants |
-| Certifications | "Third-party lab tested", "Made in a GMP-certified facility", "Made in an FDA-registered facility" | Owner confirmed Dec 2026. Use only this wording, via `snippets/cert-badges.liquid` and the trust strip. Each has a toggle in Theme settings > Certifications (`cert_lab_tested`, `cert_gmp`, `cert_fda_registered`). The footer shows them as round SVG seals: never the FDA logo, the word "approved" or a US flag (a flag implies "made in USA") |
+| Certifications | "Third-party lab tested", "Made in a GMP-certified facility", "Made in an FDA-registered facility" | Owner confirmed Dec 2026. Use only this wording, via `snippets/cert-badges.liquid` and the trust strip. Each has a toggle in Theme settings > Certifications (`cert_lab_tested`, `cert_gmp`, `cert_fda_registered`). The footer shows them as round SVG seals: never the FDA logo or the word "approved". The lab-tested seal shows a US flag at the owner's request (Dec 2026); still never write "made in USA" |
 
 **Never state:** calories (the tub conflicts with itself), epicatechin, "1200 mg", iron/fiber/%DV figures, "made in USA", "heavy metal free", "FDA approved" (the FDA does not approve supplements), or any other badge from the old label beyond the three certifications above.
 
