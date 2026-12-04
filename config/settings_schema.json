@@ -27,7 +27,7 @@
     "settings": [
       { "type": "product", "id": "main_product", "label": "Main product", "info": "If empty, the first product in the store is used." },
       { "type": "number", "id": "flavanol_mg", "label": "Cocoa flavanols per serving (mg)", "default": 600 },
-      { "type": "number", "id": "servings", "label": "Servings per tub", "default": 25 },
+      { "type": "number", "id": "servings", "label": "Servings per tub", "default": 50 },
       { "type": "text", "id": "caffeine_mg", "label": "Caffeine per serving (mg)", "info": "Leave blank until known." },
       { "type": "text", "id": "serving_directions", "label": "Serving directions", "default": "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie." },
       { "type": "text", "id": "old_brand_name", "label": "Previous brand name" },
