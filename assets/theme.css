@@ -801,7 +801,7 @@ textarea.field { min-height: 168px; padding: 14px 16px; line-height: 1.5; resize
 .drawer summary { padding-block: 13px; }
 .ftr { margin-top: 0; padding-top: 32px; }
 .ftr__legal { margin-top: 20px; }
-.strip__track { animation-duration: 120s; }
+.strip__track { animation-duration: 160s; }
 a.announce__pill { text-decoration: none; margin: 0; }
 @media (min-width: 700px) { .show { max-width: 760px; display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center; } .show__body { padding: 24px 32px; } }
 @media (max-width: 860px) { .split__media { max-width: 300px; } }
@@ -827,3 +827,18 @@ a.announce__pill { text-decoration: none; margin: 0; }
 .scam a { color: inherit; text-decoration: underline; }
 .packs__note { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
 .pack__price s { text-decoration: line-through; }
+
+/* ---------- certification badges (snippets/cert-badges.liquid, trust strip) ---------- */
+.strip li.strip__cert { gap: 10px; }
+.strip li.strip__cert::before { content: none; }
+.strip li svg { width: 18px; height: 18px; flex: none; color: var(--savings); }
+.certs { list-style: none; padding: 0; margin: 0; }
+.certs svg { flex: none; }
+.certs--tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 560px; margin-top: 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.certs--tiles li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px; text-align: center; font-size: 13px; font-weight: 650; line-height: 1.3; }
+.certs--tiles li + li { border-left: 1px solid var(--line); }
+.certs--tiles svg { width: 26px; height: 26px; color: var(--accent); }
+.ftr .certs--footer { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.certs--footer li { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1px solid rgba(255, 252, 247, .22); border-radius: var(--r-pill); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.certs--footer svg { width: 20px; height: 20px; color: var(--savings); }
+@media (max-width: 600px) { .certs--tiles li { padding: 12px 6px; font-size: 12px; } .certs--tiles svg { width: 22px; height: 22px; } .certs--footer li { font-size: 11.5px; } }

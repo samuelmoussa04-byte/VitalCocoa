@@ -1,0 +1,13 @@
+{%- comment -%}
+  Certification badges. Each one is turned on or off in Theme settings > Certifications.
+  Usage: {% render 'cert-badges', style: 'tiles' %}
+  Styles: 'tiles' (bordered three-up row, light backgrounds) or 'footer' (chips on the dark footer).
+  The scrolling strip lists the same badges inline in sections/trust-strip.liquid.
+{%- endcomment -%}
+{%- if settings.cert_lab_tested or settings.cert_gmp or settings.cert_fda_registered -%}
+  <ul class="certs certs--{{ style | default: 'tiles' }}" aria-label="Certifications">
+    {%- if settings.cert_lab_tested -%}<li><svg aria-hidden="true"><use href="#i-lab"/></svg><span>Third-party lab tested</span></li>{%- endif -%}
+    {%- if settings.cert_gmp -%}<li><svg aria-hidden="true"><use href="#i-gmp"/></svg><span>GMP-certified facility</span></li>{%- endif -%}
+    {%- if settings.cert_fda_registered -%}<li><svg aria-hidden="true"><use href="#i-facility"/></svg><span>FDA-registered facility</span></li>{%- endif -%}
+  </ul>
+{%- endif -%}

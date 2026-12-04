@@ -50,6 +50,15 @@
     ]
   },
   {
+    "name": "Certifications",
+    "settings": [
+      { "type": "paragraph", "content": "Badges in the scrolling strip, buy box, guarantee section and footer. Keep the supplier's lab reports, GMP certificate and FDA facility registration on file. Never call the product \"FDA approved\": the FDA does not approve supplements." },
+      { "type": "checkbox", "id": "cert_lab_tested", "label": "Show Third-party lab tested", "default": true },
+      { "type": "checkbox", "id": "cert_gmp", "label": "Show GMP-certified facility", "default": true },
+      { "type": "checkbox", "id": "cert_fda_registered", "label": "Show FDA-registered facility", "default": true }
+    ]
+  },
+  {
     "name": "Email capture",
     "settings": [
       { "type": "checkbox", "id": "exit_intent_enabled", "label": "Exit-intent capture on desktop", "default": false },
