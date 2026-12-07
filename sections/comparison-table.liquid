@@ -1,20 +1,24 @@
+{%- comment -%} Health benefits card. Only the allowed support claims, each starred; the footnote is in the footer. {%- endcomment -%}
 <section class="sec">
   <div class="wrap narrow">
-    <h2 class="h2 center">How VitalCocoa compares.</h2>
-    <div class="vtable-wrap">
-      <table class="vs">
-        <thead><tr><td></td><th class="vs__us" scope="col">VitalCocoa</th><th scope="col">Dark chocolate bar</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Flavanols and flavonoids per serving</th><td class="vs__us"><strong>{{ settings.total_mg }} mg</strong></td><td>Not listed</td></tr>
-          <tr><th scope="row">Cocoa flavanols per serving</th><td class="vs__us"><strong>{{ settings.flavanol_mg }} mg</strong></td><td>Not listed</td></tr>
-          <tr><th scope="row">Sugar</th><td class="vs__us"><strong>0 g</strong></td><td>Usually added</td></tr>
-          <tr><th scope="row">Made to drink every day</th><td class="vs__us"><strong>Yes</strong></td><td>Not really</td></tr>
-        </tbody>
-      </table>
+    <h2 class="h2 center">What your daily cup supports.</h2>
+    <div class="benefits">
+      <ul class="benefits__list">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Healthy blood flow and circulation*</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Healthy blood vessel function*</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your body&rsquo;s own nitric oxide*</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Relaxed blood vessels*</li>
+      </ul>
+      <ul class="benefits__facts">
+        <li><strong>{{ settings.total_mg }} mg</strong><span>flavanols and flavonoids</span></li>
+        <li><strong>{{ settings.flavanol_mg }} mg</strong><span>cocoa flavanols</span></li>
+        <li><strong>0 g</strong><span>sugar</span></li>
+      </ul>
     </div>
+    <p class="benefits__note">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
   </div>
 </section>
 
 {% schema %}
-{ "name": "Comparison", "settings": [], "presets": [ { "name": "Comparison" } ] }
+{ "name": "Health benefits", "settings": [], "presets": [ { "name": "Health benefits" } ] }
 {% endschema %}
