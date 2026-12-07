@@ -5,9 +5,10 @@
     <figure class="review">
       {%- if r.photo.value -%}<div class="review__photo">{{ r.photo.value | image_url: width: 700 | image_tag: alt: '', loading: 'lazy' }}</div>{%- endif -%}
       <div class="review__body">
-        {%- if r.rating.value >= 1 -%}<p class="review__stars" aria-label="{{ r.rating.value }} out of 5">{% for i in (1..r.rating.value) %}★{% endfor %}</p>{%- endif -%}
-        <figcaption>{{ r.display_name.value | escape }}</figcaption>
+        {%- if r.rating.value >= 1 -%}<p class="review__stars" role="img" aria-label="{{ r.rating.value }} out of 5">{% for i in (1..5) %}{% if i <= r.rating.value %}★{% else %}☆{% endif %}{% endfor %}</p>{%- endif -%}
+        {%- if r.title.value != blank -%}<p class="review__title">{{ r.title.value | escape }}</p>{%- endif -%}
         <blockquote>{{ r.quote.value | escape }}</blockquote>
+        <figcaption>{{ r.display_name.value | escape }}{% if r.review_date.value != blank %}<span class="review__date">{{ r.review_date.value | date: '%B %-d, %Y' }}</span>{% endif %}</figcaption>
         {%- if r.incentivized.value == true -%}<p class="fine">Received a free or discounted product.</p>{%- endif -%}
         {%- if p != blank -%}<a class="review__product" href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 100 | image_tag: alt: '', loading: 'lazy' }}{% endif %}<span>{{ p.title | escape }}<strong>{{ p.price | money }}</strong></span></a>{%- endif -%}
       </div>

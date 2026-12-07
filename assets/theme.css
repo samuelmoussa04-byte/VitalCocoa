@@ -850,3 +850,6 @@ a.announce__pill { text-decoration: none; margin: 0; }
 .cert-seal__disc { fill: var(--surface); }
 .cert-seal__star { fill: currentColor; }
 @media (max-width: 600px) { .certs--tiles li { padding: 12px 6px; font-size: 12px; } .certs--tiles svg { width: 22px; height: 22px; } .cert-seal { width: 92px; height: 92px; } }
+
+.review__title { font-weight: 700; font-size: 1.05rem; }
+.review__date { display: block; font-weight: 400; font-size: 13px; color: var(--text-muted); }
