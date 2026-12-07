@@ -5,7 +5,7 @@
   <div class="wrap hero__grid">
     <div class="hero__media">
       {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1200 | image_tag: alt: section.settings.heading, loading: 'eager', fetchpriority: 'high' }}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: alt: section.settings.heading, loading: 'eager', fetchpriority: 'high', widths: '360, 540, 720, 900, 1200', sizes: '(min-width: 861px) 540px, (min-width: 480px) 440px, 100vw' }}
       {%- else -%}
         {% render 'tub-image', product: p, eager: true %}
       {%- endif -%}
