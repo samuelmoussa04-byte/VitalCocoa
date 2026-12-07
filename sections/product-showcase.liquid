@@ -8,12 +8,12 @@
     <article class="show">
       <div class="show__media">
         <span class="chip chip--left">Daily cocoa</span>
-        <span class="chip chip--right">{{ settings.flavanol_mg }} mg flavanols</span>
+        <span class="chip chip--right">{{ settings.total_mg }} mg per serving</span>
         {% render 'tub-image', product: p %}
       </div>
       <div class="show__body">
         <h3 class="h3">VitalCocoa High-Flavanol Cocoa</h3>
-        <p>{{ settings.flavanol_mg }} mg of cocoa flavanols per serving, 0 g sugar and {{ settings.servings }} servings per tub.</p>
+        <p>{{ settings.total_mg }} mg of flavanols and flavonoids per serving, 0 g sugar and {{ settings.servings }} servings per tub.</p>
         {%- if p != blank -%}
           <p class="show__price">{{ p.price | money }}</p>
           <a class="btn btn--blue btn--block btn--lift" href="{{ p.url }}">Shop now</a>

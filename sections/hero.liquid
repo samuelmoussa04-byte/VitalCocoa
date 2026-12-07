@@ -1,5 +1,6 @@
 {%- assign p = settings.main_product | default: collections.all.products.first -%}
 {%- assign mg = settings.flavanol_mg | append: '' -%}
+{%- assign total = settings.total_mg | append: '' -%}
 <section class="hero">
   <div class="wrap hero__grid">
     <div class="hero__media">
@@ -13,7 +14,7 @@
       <p class="kicker">{{ section.settings.eyebrow | escape }}</p>
       <h1 class="h1">{{ section.settings.heading | escape }}{% if section.settings.highlight != blank %} <span class="underline">{{ section.settings.highlight | escape }}</span>{% endif %}</h1>
       {%- if section.settings.explainer != blank -%}<p class="hero__explain">{{ section.settings.explainer | escape }}</p>{%- endif -%}
-      <p class="lede">{{ section.settings.text | replace: '[mg]', mg | escape }}</p>
+      <p class="lede">{{ section.settings.text | replace: '[mg]', mg | replace: '[total]', total | escape }}</p>
       {%- render 'launch-offer', product: p -%}
       <div class="hero__cta">
         <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
@@ -32,7 +33,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Rich hot chocolate, with the" },
     { "type": "text", "id": "highlight", "label": "Underlined end of heading", "default": "good stuff left in." },
     { "type": "textarea", "id": "explainer", "label": "Line under the heading", "default": "The good stuff is cocoa flavanols. They support healthy blood flow and blood vessel function.*" },
-    { "type": "textarea", "id": "text", "label": "Text", "info": "[mg] is replaced by the flavanol setting.", "default": "Every cup has [mg] mg, a deep dark chocolate taste and 0 g sugar." },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "[total] and [mg] are replaced by the amounts in Theme settings.", "default": "Every cup has [total] mg of flavanols and flavonoids, a deep dark chocolate taste and 0 g sugar." },
     { "type": "image_picker", "id": "image", "label": "Hero photo" },
     { "type": "checkbox", "id": "to_buy_box", "label": "Button scrolls to the buy box on this page", "default": false }
   ],

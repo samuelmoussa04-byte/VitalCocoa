@@ -8,6 +8,7 @@ Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sectio
 |---|---|---|
 | Product name | VitalCocoa High-Flavanol Cocoa | |
 | Cocoa flavanols | 600 mg per serving | From the facts panel. Theme setting `flavanol_mg`, default 600 |
+| Flavanols and flavonoids | 1200 mg per serving | Owner's choice, Dec 2026. Matches the tub front. Always call it "flavanols and flavonoids", never "cocoa flavanols". Setting `total_mg`, default 1200. Keep 600 mg for cocoa flavanol claims and the COSMOS comparison |
 | Servings | About 50 per tub | Supplement Facts panel says "Servings Per Container About 50" (serving size 4 scoops); the tub front still prints "25 SERVINGS". Owner confirmed 50, Dec 2026. Setting `servings`, default 50 |
 | Sugar | 0 g | On the tub |
 | Serving directions | `{{SERVING_DIRECTIONS}}` | Label says 4 scoops per serving; owner must confirm. Default text: "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie." |
@@ -17,7 +18,7 @@ Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sectio
 | Prices | `{{PRICE_1}}`, `{{PRICE_3}}`, `{{PRICE_6}}` | Pending. Pull real prices from product variants |
 | Certifications | "Third-party lab tested", "Made in a GMP-certified facility", "Made in an FDA-registered facility" | Owner confirmed Dec 2026. Use only this wording, via `snippets/cert-badges.liquid` and the trust strip. Each has a toggle in Theme settings > Certifications (`cert_lab_tested`, `cert_gmp`, `cert_fda_registered`). The footer shows them as round SVG seals: never the FDA logo or the word "approved". The lab-tested seal shows a US flag at the owner's request (Dec 2026); still never write "made in USA" |
 
-**Never state:** calories (the tub conflicts with itself), epicatechin, "1200 mg", iron/fiber/%DV figures, "made in USA", "heavy metal free", "FDA approved" (the FDA does not approve supplements), or any other badge from the old label beyond the three certifications above.
+**Never state:** calories (the tub conflicts with itself), epicatechin, "1200 mg of cocoa flavanols", iron/fiber/%DV figures, "made in USA", "heavy metal free", "FDA approved" (the FDA does not approve supplements), or any other badge from the old label beyond the three certifications above.
 
 ---
 
