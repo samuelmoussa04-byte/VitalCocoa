@@ -853,3 +853,22 @@ a.announce__pill { text-decoration: none; margin: 0; }
 
 .review__title { font-weight: 700; font-size: 1.05rem; }
 .review__date { display: block; font-weight: 400; font-size: 13px; color: var(--text-muted); }
+
+/* VitalCocoa comparison: our column is a raised dark card */
+.vs { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; margin-top: 8px; font-size: 15px; }
+.vs th, .vs td { padding: 18px 14px; vertical-align: middle; text-align: center; border-bottom: 1px solid var(--line); }
+.vs thead th, .vs thead td { font-weight: 700; }
+.vs tbody th { width: 36%; text-align: left; font-weight: 600; }
+.vs thead td { width: 36%; }
+.vs td { color: var(--text-muted); }
+.vs .vs__us { background: var(--accent-deep); color: var(--surface); border-bottom-color: rgba(255, 252, 247, .16); box-shadow: 0 14px 30px rgba(43, 26, 20, .18); clip-path: inset(0 -30px); }
+.vs thead .vs__us { font-size: 1.35rem; padding-block: 24px 20px; border-radius: 18px 18px 0 0; border-top: 4px solid var(--savings); clip-path: inset(-30px -30px 0); }
+.vs tbody tr:last-child > * { border-bottom: 0; }
+.vs tbody tr:last-child .vs__us { border-radius: 0 0 18px 18px; padding-bottom: 24px; clip-path: inset(0 -30px -30px); }
+.vs .vs__us strong { display: block; font-size: 1.5rem; line-height: 1.15; color: var(--savings); }
+@media (max-width: 600px) {
+  .vs { font-size: 13.5px; }
+  .vs th, .vs td { padding: 14px 8px; }
+  .vs thead .vs__us { font-size: 1.05rem; }
+  .vs .vs__us strong { font-size: 1.2rem; }
+}

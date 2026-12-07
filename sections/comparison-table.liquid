@@ -2,12 +2,13 @@
   <div class="wrap narrow">
     <h2 class="h2 center">How VitalCocoa compares.</h2>
     <div class="vtable-wrap">
-      <table class="vtable">
-        <thead><tr><td></td><th class="is-us">VitalCocoa</th><th>Regular cocoa powder</th><th>Dark chocolate bar</th></tr></thead>
+      <table class="vs">
+        <thead><tr><td></td><th class="vs__us" scope="col">VitalCocoa</th><th scope="col">Dark chocolate bar</th></tr></thead>
         <tbody>
-          <tr><th>Cocoa flavanols listed per serving</th><td class="is-us">{{ settings.flavanol_mg }} mg</td><td>Not listed, about 37–130 mg per tbsp</td><td>Not listed</td></tr>
-          <tr><th>Sugar</th><td class="is-us">0 g</td><td>Often added in hot cocoa mixes</td><td>Usually added</td></tr>
-          <tr><th>Made to drink every day</th><td class="is-us">Yes</td><td>Yes</td><td>Not really</td></tr>
+          <tr><th scope="row">Flavanols and flavonoids per serving</th><td class="vs__us"><strong>{{ settings.total_mg }} mg</strong></td><td>Not listed</td></tr>
+          <tr><th scope="row">Cocoa flavanols per serving</th><td class="vs__us"><strong>{{ settings.flavanol_mg }} mg</strong></td><td>Not listed</td></tr>
+          <tr><th scope="row">Sugar</th><td class="vs__us"><strong>0 g</strong></td><td>Usually added</td></tr>
+          <tr><th scope="row">Made to drink every day</th><td class="vs__us"><strong>Yes</strong></td><td>Not really</td></tr>
         </tbody>
       </table>
     </div>
