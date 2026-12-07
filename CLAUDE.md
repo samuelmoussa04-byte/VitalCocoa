@@ -9,6 +9,7 @@ Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sectio
 | Product name | VitalCocoa High-Flavanol Cocoa | |
 | Cocoa flavanols | 600 mg per serving | From the facts panel. Theme setting `flavanol_mg`, default 600 |
 | Flavanols and flavonoids | 1200 mg per serving | Owner's choice, Dec 2026. Matches the tub front. Always call it "flavanols and flavonoids", never "cocoa flavanols". Setting `total_mg`, default 1200. Keep 600 mg for cocoa flavanol claims and the COSMOS comparison |
+| Ingredients | "Made with only natural ingredients" | Owner's statement, Dec 2026. Setting `natural_ingredients`, default on. Supplier ingredient list still to be filed |
 | Servings | About 50 per tub | Supplement Facts panel says "Servings Per Container About 50" (serving size 4 scoops); the tub front still prints "25 SERVINGS". Owner confirmed 50, Dec 2026. Setting `servings`, default 50 |
 | Sugar | 0 g | On the tub |
 | Serving directions | `{{SERVING_DIRECTIONS}}` | Label says 4 scoops per serving; owner must confirm. Default text: "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie." |

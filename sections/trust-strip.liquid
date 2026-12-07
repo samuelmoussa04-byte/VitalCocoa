@@ -3,6 +3,7 @@
   <li>{{ settings.total_mg }} mg flavanols and flavonoids per serving</li>
   {%- if settings.cert_gmp -%}<li class="strip__cert"><svg aria-hidden="true"><use href="#i-gmp"/></svg>Made in a GMP-certified facility</li>{%- endif -%}
   <li>0 g sugar</li>
+  {%- if settings.natural_ingredients -%}<li>Made with only natural ingredients</li>{%- endif -%}
   <li>Free US shipping</li>
   {%- if settings.cert_fda_registered -%}<li class="strip__cert"><svg aria-hidden="true"><use href="#i-facility"/></svg>Made in an FDA-registered facility</li>{%- endif -%}
   <li>{{ settings.servings }} servings per tub</li>

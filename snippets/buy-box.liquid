@@ -51,6 +51,7 @@
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Helps your body make nitric oxide*</li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Helps blood vessels relax*</li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>0 g sugar</li>
+      {%- if settings.natural_ingredients -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg>Made with only natural ingredients</li>{%- endif -%}
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Deep dark chocolate taste</li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mixes into water, milk, coffee or smoothies</li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.servings }} servings per tub</li>
@@ -130,7 +131,7 @@
 
     <div class="drawers">
       {%- if product.description != blank -%}<details class="drawer"><summary>About this cocoa</summary><div class="drawer__body rte">{{ product.description }}</div></details>{%- endif -%}
-      <details class="drawer"><summary>What's inside</summary><div class="drawer__body"><p>{{ settings.total_mg }} mg of flavanols and flavonoids per serving, including {{ settings.flavanol_mg }} mg of cocoa flavanols, and 0 g sugar. See the Supplement Facts panel on the tub for the full label.</p></div></details>
+      <details class="drawer"><summary>What's inside</summary><div class="drawer__body"><p>{{ settings.total_mg }} mg of flavanols and flavonoids per serving, including {{ settings.flavanol_mg }} mg of cocoa flavanols, and 0 g sugar.{% if settings.natural_ingredients %} It is made with only natural ingredients.{% endif %} See the Supplement Facts panel on the tub for the full label.</p></div></details>
       <details class="drawer"><summary>How to use</summary><div class="drawer__body"><p>{{ settings.serving_directions | escape }}</p><p>Add honey, maple syrup or monk fruit if you like it sweeter.</p></div></details>
       {%- if settings.show_lab_results -%}<details class="drawer"><summary>Lab results</summary><div class="drawer__body"><p><a href="/pages/batch-results">See the results for each batch.</a></p></div></details>{%- endif -%}
       <details class="drawer"><summary>Shipping and returns</summary><div class="drawer__body"><p>{% if settings.ships_48h %}Ships in 48 hours.{% else %}Orders ship with tracking.{% endif %} Shipping is free in the US.</p><p>{{ settings.guarantee_text | escape }}</p></div></details>

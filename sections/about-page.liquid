@@ -1,7 +1,7 @@
 <section class="sec">
   <div class="wrap narrow">
     <h1 class="h1">Our story.</h1>
-    <p class="lede">VitalCocoa started with a simple problem. The cocoa most people drink has lost most of the flavanols that make it worth drinking. So we made a cocoa with {{ settings.total_mg }} mg of flavanols and flavonoids in every serving, including {{ settings.flavanol_mg }} mg of cocoa flavanols, that still tastes like real dark chocolate.</p>
+    <p class="lede">VitalCocoa started with a simple problem. The cocoa most people drink has lost most of the flavanols that make it worth drinking. So we made a cocoa with {{ settings.total_mg }} mg of flavanols and flavonoids in every serving, including {{ settings.flavanol_mg }} mg of cocoa flavanols, {% if settings.natural_ingredients %}using only natural ingredients, {% endif %}that still tastes like real dark chocolate.</p>
     {%- if settings.old_brand_name != blank -%}
       <p>You may know us as {{ settings.old_brand_name | escape }}. We changed our name, but the cocoa is exactly the same: same recipe, same supplier, same tub.</p>
     {%- endif -%}

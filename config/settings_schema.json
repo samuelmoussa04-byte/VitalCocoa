@@ -46,6 +46,7 @@
     "settings": [
       { "type": "paragraph", "content": "Turn these on only when the documents are in hand." },
       { "type": "checkbox", "id": "show_lab_results", "label": "Show lab results", "info": "Only turn on after the supplier's lab report or ingredient list confirms it.", "default": false },
+      { "type": "checkbox", "id": "natural_ingredients", "label": "Show Made with only natural ingredients", "info": "Keep the supplier's written ingredient list on file to back this up.", "default": true },
       { "type": "checkbox", "id": "non_alkalized_confirmed", "label": "Non-alkalized cocoa confirmed", "info": "Only turn on after the supplier's lab report or ingredient list confirms it.", "default": false },
       { "type": "checkbox", "id": "nothing_artificial_confirmed", "label": "Nothing artificial confirmed", "info": "Only turn on after the supplier's lab report or ingredient list confirms it.", "default": false }
     ]

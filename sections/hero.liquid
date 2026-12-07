@@ -14,7 +14,7 @@
       <p class="kicker">{{ section.settings.eyebrow | escape }}</p>
       <h1 class="h1">{{ section.settings.heading | escape }}{% if section.settings.highlight != blank %} <span class="underline">{{ section.settings.highlight | escape }}</span>{% endif %}</h1>
       {%- if section.settings.explainer != blank -%}<p class="hero__explain">{{ section.settings.explainer | escape }}</p>{%- endif -%}
-      <p class="lede">{{ section.settings.text | replace: '[mg]', mg | replace: '[total]', total | escape }}</p>
+      <p class="lede">{{ section.settings.text | replace: '[mg]', mg | replace: '[total]', total | escape }}{% if settings.natural_ingredients %} It is made with only natural ingredients.{% endif %}</p>
       {%- render 'launch-offer', product: p -%}
       <div class="hero__cta">
         <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>

@@ -13,7 +13,7 @@
       </div>
       <div class="show__body">
         <h3 class="h3">VitalCocoa High-Flavanol Cocoa</h3>
-        <p>{{ settings.total_mg }} mg of flavanols and flavonoids per serving, 0 g sugar and {{ settings.servings }} servings per tub.</p>
+        <p>{{ settings.total_mg }} mg of flavanols and flavonoids per serving, 0 g sugar and {{ settings.servings }} servings per tub.{% if settings.natural_ingredients %} Made with only natural ingredients.{% endif %}</p>
         {%- if p != blank -%}
           <p class="show__price">{{ p.price | money }}</p>
           <a class="btn btn--blue btn--block btn--lift" href="{{ p.url }}">Shop now</a>
