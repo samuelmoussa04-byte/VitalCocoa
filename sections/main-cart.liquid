@@ -19,7 +19,7 @@
           </div>
         {%- endfor -%}
         <p><strong>Subtotal: {{ cart.total_price | money_with_currency }}</strong></p>
-        <p class="fine">Shipping is free in the US. Taxes are calculated at checkout.</p>
+        <p class="fine">Shipping is free in the US{% if settings.shipping_time != blank %} and takes {{ settings.shipping_time | escape }}{% endif %}. Taxes are calculated at checkout.</p>
         <button class="btn btn--blue btn--lg" type="submit" name="checkout">Check out</button>
       </form>
     {%- else -%}

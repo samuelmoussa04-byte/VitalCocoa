@@ -15,6 +15,7 @@ Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sectio
 | Serving directions | `{{SERVING_DIRECTIONS}}` | Label says 4 scoops per serving; owner must confirm. Default text: "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie." |
 | Caffeine | `{{CAFFEINE_MG}}` | Unknown. Hide any caffeine line while the setting is blank |
 | Guarantee | 60 days, unopened tubs only | "If VitalCocoa isn't for you, send back any unopened tubs within 60 days for a full refund." |
+| Shipping time | "Shipping takes 7 to 14 days" | Owner's statement, Dec 2026. Setting `shipping_time`. Also in the Shopify shipping policy and the US checkout rate |
 | Shipping speed | "Ships in 48 hours" | Only if setting `ships_48h` is on (default off) |
 | Prices | `{{PRICE_1}}`, `{{PRICE_3}}`, `{{PRICE_6}}` | Pending. Pull real prices from product variants |
 | Certifications | "Third-party lab tested", "Made in a GMP-certified facility", "Made in an FDA-registered facility" | Owner confirmed Dec 2026. Use only this wording, via `snippets/cert-badges.liquid` and the trust strip. Each has a toggle in Theme settings > Certifications (`cert_lab_tested`, `cert_gmp`, `cert_fda_registered`). The footer shows them as round SVG seals: never the FDA logo or the word "approved". The lab-tested seal shows a US flag at the owner's request (Dec 2026); still never write "made in USA" |
