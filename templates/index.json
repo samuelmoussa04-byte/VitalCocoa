@@ -1,6 +1,6 @@
 {
   "sections": {
-    "s1": { "type": "hero", "settings": {} },
+    "s1": { "type": "hero", "settings": { "image": "shopify://shop_images/vitalcocoa-landing.jpg" } },
     "s2": { "type": "trust-strip", "settings": {} },
     "photos": { "type": "review-photos", "settings": {} },
     "show": { "type": "product-showcase", "settings": {} },
