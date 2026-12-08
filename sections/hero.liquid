@@ -1,7 +1,6 @@
 {%- assign p = settings.main_product | default: collections.all.products.first -%}
 {%- assign mg = settings.flavanol_mg | append: '' -%}
 {%- assign total = settings.total_mg | append: '' -%}
-{%- capture shop_url -%}{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}{%- endcapture -%}
 <section class="hero">
   <div class="wrap hero__grid">
     <div class="hero__media">
@@ -11,14 +10,6 @@
         {% render 'tub-image', product: p, eager: true %}
       {%- endif -%}
     </div>
-    {%- if section.settings.phone_photos and p != blank and p.media.size > 0 -%}
-      {%- comment -%} Phones only: the product photos in a row you swipe sideways, under the hero photo. {%- endcomment -%}
-      <div class="hero__photos">
-        {%- for media in p.media limit: 8 -%}
-          <a class="hero__photo" href="{{ shop_url }}">{{ media.preview_image | image_url: width: 600 | image_tag: alt: media.alt, loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 480px) 45vw, 190px' }}</a>
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
     <div class="hero__copy">
       <p class="kicker">{{ section.settings.eyebrow | escape }}</p>
       <h1 class="h1">{{ section.settings.heading | escape }}{% if section.settings.highlight != blank %} <span class="underline">{{ section.settings.highlight | escape }}</span>{% endif %}</h1>
@@ -26,7 +17,7 @@
       <p class="lede">{{ section.settings.text | replace: '[mg]', mg | replace: '[total]', total | escape }}{% if settings.natural_ingredients %} It is made with only natural ingredients.{% endif %}</p>
       {%- render 'launch-offer', product: p -%}
       <div class="hero__cta">
-        <a class="btn btn--blue btn--lg btn--lift" href="{{ shop_url }}">Shop VitalCocoa</a>
+        <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
         <a class="btn btn--white btn--lg btn--lift" href="/pages/the-science">Read the science</a>
       </div>
       {%- if settings.customer_proof != blank -%}<p class="proof">{{ settings.customer_proof | escape }}</p>{%- endif -%}
@@ -44,7 +35,6 @@
     { "type": "textarea", "id": "explainer", "label": "Line under the heading", "default": "The good stuff is cocoa flavanols. They support healthy blood flow and blood vessel function.*" },
     { "type": "textarea", "id": "text", "label": "Text", "info": "[total] and [mg] are replaced by the amounts in Theme settings.", "default": "Every cup has [total] mg of flavanols and flavonoids, a deep dark chocolate taste and 0 g sugar." },
     { "type": "image_picker", "id": "image", "label": "Hero photo" },
-    { "type": "checkbox", "id": "phone_photos", "label": "Show product photos under the hero photo on phones", "info": "A row of the product's photos that shoppers swipe sideways.", "default": true },
     { "type": "checkbox", "id": "to_buy_box", "label": "Button scrolls to the buy box on this page", "default": false }
   ],
   "presets": [ { "name": "Hero" } ]

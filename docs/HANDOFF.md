@@ -32,7 +32,7 @@ Last updated 8 December 2026, at the end of a cloud Claude Code session (4 to 8 
 - **Certifications.** "Third-party lab tested", "Made in a GMP-certified facility" and "Made in an FDA-registered facility". They appear in the scrolling strip under the hero, as tiles in the buy box and guarantee section, and as round seals in the footer. The lab-tested seal has a US flag at the owner's request. Each one has an on/off switch in Theme settings > Certifications. Never write "FDA approved".
 - **Buy box benefit list.** The list sits above the tub choices, and each line has its own icon (cocoa bean, circulation, heart, molecule, waves, no sugar, leaf, chocolate bar, mug, scoop, shield). The small check marks under Add to cart are unchanged.
 - **Servings.** 50 per tub (setting `servings`).
-- **Phones: product photo row.** On screens up to 860 px wide, the product's photos sit in a row under the hero photo, and shoppers swipe through them sideways. Tapping one opens the product (or scrolls to the buy box on the landing page). You can turn it off in the Hero section setting "Show product photos under the hero photo on phones".
+- **Phones: swipeable product photos.** On the product page, on screens up to 860 px wide, the photos under the main product photo sit in one row that shoppers swipe sideways. Tapping one shows it as the main photo. Desktop still shows the 4 small photos in a grid. The home page doesn't show this row: the owner wants it on the product page only (8 Dec).
 - **Product photos (in Shopify, not in git).** There are 4: the front (`vc3-front.jpg`, the main photo), the scoop (`vc3-scoop.jpg`), drinking from a mug (`vc3-kitchen-sip.jpg`) and the back label (`vc2-back-fdareg.jpg`). On 8 December the owner had two photos removed: the tub on a stone with beans (`vc3-beans.jpg`) and the woman holding the tub (`vc3-kitchen-hold.jpg`). Both are still in Shopify Files, and you can add them back with the `fileUpdate` mutation and `referencesToAdd`.
 - **Christmas.** The Christmas look is on (`holiday_theme`). The sale is named "Christmas sale": 1 tub for $29.99 through 15 December, then $34.99 (`launch_last_day`, `launch_later_price`).
 - **Shipping.** The site says "Shipping takes 7 to 14 days" and free US shipping.
@@ -48,7 +48,7 @@ Most urgent first.
 1. **Order #1001 is paid but not fulfilled.** Fulfill it. If it was the owner's own test purchase, refund or cancel it in Shopify admin.
 2. **The sale ends 15 December.** The theme hides the sale line by itself after that day. But someone has to raise the 1-tub price to $34.99 in Shopify on 16 December, and decide whether the 2-tub and 3-tub prices change too.
 3. **After the holidays,** turn off Theme settings > Christmas look and change or clear the sale name.
-4. **Product photos conflict with `CLAUDE.md`.** Every tub photo shows "600MG(-)-EPICATECHIN" and "27 CALORIES" on the label, which the rules say never to state. The back-label photo text also names "Black Forest's Cocoa", which looks like an old brand name. The phone photo row now puts these photos near the top of the home page. The owner needs to decide whether to edit the photos.
+4. **Product photos conflict with `CLAUDE.md`.** Every tub photo shows "600MG(-)-EPICATECHIN" and "27 CALORIES" on the label, which the rules say never to state. The back-label photo text also names "Black Forest's Cocoa", which looks like an old brand name. The owner needs to decide whether to edit the photos.
 5. **Two buy box claims aren't on the allowed list.** "Helps your body make nitric oxide*" and "Helps blood vessels relax*" are not among the allowed claims in `CLAUDE.md` section 5. Have them checked for compliance, or remove them.
 6. **The customer count line says "Enjoyed by 50,000+ customers"** (setting `customer_proof`, shown in the hero and buy box). This store has 1 order, and the rules ban fake customer counts. Keep sales records that back the number, for example from the earlier brand, or clear the setting.
 7. **Review records.** The 16 reviews are dated August to November 2026, before this store's first order. Keep proof that each one is a real customer who agreed to be quoted. If they came from the earlier brand, the `original_brand` field exists for that, but the theme doesn't show it yet.
@@ -69,6 +69,7 @@ Most urgent first.
 | 8 Dec | `956a5d3` | Benefit icons in the buy box list |
 | 8 Dec | `66f109a` | Product photo row under the hero photo on phones |
 | 8 Dec | `b2cf51e` | Both merged into `main` and checked live |
+| 8 Dec | (this branch) | Photo row taken off the home page. The product page gallery swipes sideways on phones instead |
 | 8 Dec | (Shopify admin) | Removed `vc3-beans.jpg` and `vc3-kitchen-hold.jpg` from the product |
 | 8 Dec | this commit | Docs reorganized and this handoff written |
 

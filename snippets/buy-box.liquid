@@ -35,7 +35,7 @@
     {%- if product.media.size > 1 -%}
       <div class="gallery__thumbs">
         {%- for media in product.media limit: 8 -%}
-          <button class="gallery__thumb{% if forloop.first %} is-active{% endif %}" type="button" data-thumb="{{ forloop.index0 }}" aria-label="Show image {{ forloop.index }}">{{ media.preview_image | image_url: width: 240 | image_tag: alt: '', loading: 'lazy' }}</button>
+          <button class="gallery__thumb{% if forloop.first %} is-active{% endif %}" type="button" data-thumb="{{ forloop.index0 }}" aria-label="Show image {{ forloop.index }}">{{ media.preview_image | image_url: width: 600 | image_tag: alt: '', loading: 'lazy', widths: '240, 360, 480, 600', sizes: '(max-width: 860px) 45vw, 170px' }}</button>
         {%- endfor -%}
       </div>
     {%- endif -%}
