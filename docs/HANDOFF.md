@@ -13,6 +13,7 @@ Last updated 8 December 2026, at the end of a cloud Claude Code session (4 to 8 
 | Product | "VitalCocoa High-Flavanol Cocoa", handle `vitalcocoa`, product ID `16001122369781` |
 | Variants (US prices, USD) | 1 Tub $29.99, 2 Tubs $49.99, 3 Tubs $64.99. Inventory is not tracked |
 | Markets | United States active. Canada is a draft. The store's base currency is CAD |
+| Reusable template | Private repo `samuelmoussa04-byte/shopify-store-template`: this theme's layout with the brand taken out, plus `PLAYBOOK.md` (full setup instructions to paste into any chat) for building another single-product store |
 
 **Pushing to `main` changes the live site within about a minute.** Shopify also commits theme editor changes back to `main`, so always pull before you start.
 
