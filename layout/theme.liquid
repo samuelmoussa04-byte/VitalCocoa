@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html lang="{{ request.locale.iso_code }}"{% if settings.holiday_theme %} class="xmas"{% endif %}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,6 +30,7 @@
     <a class="visually-hidden" href="#MainContent">{{ 'general.skip' | t }}</a>
     {% render 'icon-sprite' %}
     {% sections 'header-group' %}
+    {%- if settings.holiday_theme -%}{% render 'holiday-decor' %}{%- endif -%}
     <main id="MainContent" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>

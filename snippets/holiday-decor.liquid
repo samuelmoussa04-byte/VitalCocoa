@@ -1,0 +1,5 @@
+{%- comment -%} Christmas string lights and light snow. Switched by Theme settings > Christmas look. {%- endcomment -%}
+<div class="xmas-lights" aria-hidden="true"></div>
+<div class="xmas-snow" aria-hidden="true">
+  {%- for i in (1..16) -%}<span>{% cycle '&#10053;', '&#10054;', '&#8226;' %}</span>{%- endfor -%}
+</div>

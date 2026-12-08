@@ -1,6 +1,15 @@
 {%- unless template.suffix == 'advertorial' or template.suffix == 'landing' -%}
   <div class="announce" data-announce>
     <ul>
+      {%- liquid
+        assign p = settings.main_product | default: collections.all.products.first
+        assign today = 'now' | date: '%Y%m%d' | plus: 0
+        assign last_day = settings.launch_last_day | remove: '-' | plus: 0
+        assign later = settings.launch_later_price | plus: 0
+      -%}
+      {%- if p != blank and today <= last_day and p.price < later -%}
+        <li>{{ settings.sale_name | escape }}: 1 tub {{ p.price | money }} through {{ settings.launch_last_day | date: '%B %-d' }}</li>
+      {%- endif -%}
       <li><a class="announce__pill" href="{% if shop.refund_policy.body != blank %}{{ shop.refund_policy.url }}{% else %}/pages/faq{% endif %}">{{ settings.guarantee_days }}-day guarantee</a></li>
       {%- if settings.free_ship_threshold != blank -%}
         <li>Free US shipping on orders over ${{ settings.free_ship_threshold }}.</li>

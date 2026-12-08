@@ -33,6 +33,8 @@
       { "type": "text", "id": "serving_directions", "label": "Serving directions", "default": "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie." },
       { "type": "text", "id": "old_brand_name", "label": "Previous brand name" },
       { "type": "text", "id": "customer_proof", "label": "Customer count line", "info": "Keep sales records that support this number. Leave blank to hide.", "default": "Enjoyed by 50,000+ customers" },
+      { "type": "checkbox", "id": "holiday_theme", "label": "Christmas look", "default": true, "info": "Lights, snow and holiday colors. Turn off after the holidays." },
+      { "type": "text", "id": "sale_name", "label": "Sale name", "default": "Christmas sale" },
       { "type": "text", "id": "launch_last_day", "label": "Sale: last day (YYYY-MM-DD)", "info": "Raise the product price the next day. Leave blank to hide.", "default": "2026-12-15" },
       { "type": "number", "id": "launch_later_price", "label": "Price after the sale, in cents", "default": 3499 },
       { "type": "number", "id": "guarantee_days", "label": "Guarantee days", "default": 60 },
