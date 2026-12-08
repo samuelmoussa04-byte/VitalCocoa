@@ -792,8 +792,12 @@ textarea.field { min-height: 168px; padding: 14px 16px; line-height: 1.5; resize
 :root { --section-space: clamp(24px, 3vw, 36px); }
 .hero { padding-block: 20px 28px; }
 .hero__media { max-width: 440px; }
-/* Phones: product photos under the main photo, in a row you swipe sideways */
+/* Phones: the main product photo and the small photos under it both swipe sideways */
 @media (max-width: 860px) {
+  .gallery__main { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gallery__main::-webkit-scrollbar { display: none; }
+  .gallery__main [data-slide] { position: relative; inset: auto; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .gallery__main [data-slide][hidden] { display: block !important; }
   .gallery__thumbs { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .gallery__thumbs::-webkit-scrollbar { display: none; }
   .gallery__thumb { flex: 0 0 calc((100% - 20px) / 2.4); border-radius: 16px; scroll-snap-align: start; }

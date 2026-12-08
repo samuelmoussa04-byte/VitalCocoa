@@ -34,7 +34,7 @@ Shopify's GitHub integration only syncs the theme folders (`assets`, `config`, `
 
 - `sections/hero.liquid`: hero photo and copy.
 - `sections/trust-strip.liquid`: the scrolling strip under the hero. Certification items have the class `strip__cert` and an icon.
-- `sections/main-product.liquid` renders `snippets/buy-box.liquid`, which holds the gallery (on phones, the small photos under the main one become a row you swipe sideways: `.gallery__thumbs`), benefit list (`.buy__checks`), scam notice, tub choices, sale line, Add to cart, certification tiles and drawers. The tub count comes from the first word of each variant name ("1 Tub", "2 Tubs", "3 Tubs"), and 3 tubs gets the "BEST VALUE" flag.
+- `sections/main-product.liquid` renders `snippets/buy-box.liquid`, which holds the gallery (on phones, the main photo and the small photos under it both swipe sideways; the script in `assets/theme.js` keeps them in step), benefit list (`.buy__checks`), scam notice, tub choices, sale line, Add to cart, certification tiles and drawers. The tub count comes from the first word of each variant name ("1 Tub", "2 Tubs", "3 Tubs"), and 3 tubs gets the "BEST VALUE" flag.
 - `snippets/cert-badges.liquid`: certification badges. `style: 'tiles'` is used in the buy box and guarantee section, and `style: 'seals'` makes the round seals in the footer.
 - `snippets/launch-offer.liquid`: the sale line. It hides itself after `launch_last_day`, or once the price reaches `launch_later_price`.
 - `snippets/review-list.liquid`: shows `customer_review` metaobjects that have `consent_on_file` set. Fields are display_name, quote, photo, rating, title, review_date, incentivized and original_brand (`original_brand` isn't shown yet).

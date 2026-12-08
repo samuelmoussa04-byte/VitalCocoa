@@ -120,19 +120,44 @@
   });
 
   /* ---------- gallery ---------- */
+  /* On phones the main photo is a row you swipe sideways (see theme.css); on wider screens one photo shows at a time. */
   document.querySelectorAll('[data-gallery]').forEach(function (g) {
+    var main = g.querySelector('.gallery__main');
+    var strip = g.querySelector('.gallery__thumbs');
     var slides = g.querySelectorAll('[data-slide]');
     var thumbs = g.querySelectorAll('[data-thumb]');
+    var current = '0';
+    function swipes() { return main && main.scrollWidth > main.clientWidth + 1; }
+    function show(i) {
+      current = i;
+      slides.forEach(function (s) { s.hidden = s.getAttribute('data-slide') !== i; });
+      thumbs.forEach(function (x) {
+        var on = x.getAttribute('data-thumb') === i;
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on && strip && strip.scrollWidth > strip.clientWidth + 1) {
+          var d = x.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+          strip.scrollBy({ left: d - (strip.clientWidth - x.offsetWidth) / 2, behavior: 'smooth' });
+        }
+      });
+    }
     thumbs.forEach(function (t) {
       t.addEventListener('click', function () {
         var i = t.getAttribute('data-thumb');
-        slides.forEach(function (s) { s.hidden = s.getAttribute('data-slide') !== i; });
-        thumbs.forEach(function (x) {
-          x.classList.toggle('is-active', x === t);
-          x.setAttribute('aria-pressed', x === t ? 'true' : 'false');
-        });
+        if (swipes()) {
+          var s = g.querySelector('[data-slide="' + i + '"]');
+          if (s) main.scrollTo({ left: s.offsetLeft, behavior: 'smooth' });
+        }
+        show(i);
       });
     });
+    if (main) {
+      main.addEventListener('scroll', function () {
+        if (!swipes()) return;
+        var i = String(Math.round(main.scrollLeft / main.clientWidth));
+        if (i !== current && g.querySelector('[data-slide="' + i + '"]')) show(i);
+      }, { passive: true });
+    }
   });
 
   /* ---------- sticky mobile buy bar ---------- */
