@@ -10,3 +10,6 @@ node_modules/
 *.log
 *.md
 content/*
+
+# Docs (not part of the theme)
+docs/

@@ -1,6 +1,8 @@
 # VitalCocoa rules for every session
 
-Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme. Sections 3 to 5 of the build brief follow.
+Store: sjwjsx-uv.myshopify.com. Pushing to `main` updates the live theme, so push to `main` only after the owner says yes. Sections 3 to 5 of the build brief (`docs/VITALCOCOA_BUILD_PROMPT.md`) follow.
+
+Before starting work, read `docs/HANDOFF.md` (current state, open items, how to preview and verify) and `docs/THEME_GUIDE.md` (how the theme is built).
 
 ## 3. Product facts you may use (and nothing beyond these)
 
