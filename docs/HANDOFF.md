@@ -33,7 +33,7 @@ Last updated 8 December 2026, at the end of a cloud Claude Code session (4 to 8 
 - **Buy box benefit list.** The list sits above the tub choices, and each line has its own icon (cocoa bean, circulation, heart, molecule, waves, no sugar, leaf, chocolate bar, mug, scoop, shield). The small check marks under Add to cart are unchanged.
 - **Servings.** 50 per tub (setting `servings`).
 - **Phones: swipeable product photos.** On the product page, on screens up to 860 px wide, shoppers swipe the main product photo sideways to see the next one. The small photos under it sit in one row that also swipes, and they follow along. Tapping a small photo moves the main photo to it. Desktop still shows the 4 small photos in a grid. The home page doesn't show this row: the owner wants it on the product page only (8 Dec).
-- **Product photos (in Shopify, not in git).** There are 4: the front (`vc3-front.jpg`, the main photo), the scoop (`vc3-scoop.jpg`), drinking from a mug (`vc3-kitchen-sip.jpg`) and the back label (`vc2-back-fdareg.jpg`). On 8 December the owner had two photos removed: the tub on a stone with beans (`vc3-beans.jpg`) and the woman holding the tub (`vc3-kitchen-hold.jpg`). Both are still in Shopify Files, and you can add them back with the `fileUpdate` mutation and `referencesToAdd`.
+- **Product photos (in Shopify, not in git).** There are 5, in this order: the front (`vc3-front.jpg`, the main photo), the scoop (`vc3-scoop.jpg`), drinking from a mug (`vc3-kitchen-sip.jpg`), the back label (`vc2-back-fdareg.jpg`) and the Supplement Facts panel (`vitalcocoa-supplement-facts.jpg`, added 8 Dec at the owner's request; it's from the older photo set and its tub front prints "25 SERVINGS"). Another 19 photos sit unused in Shopify Files: the vc3, vc2 and vc sets, the oldest `vitalcocoa-*` photos, and the home page photo. The `vc-` and `vitalcocoa-` photos print "25 SERVINGS", so prefer vc2 or vc3. On 8 December the owner had two photos removed: the tub on a stone with beans (`vc3-beans.jpg`) and the woman holding the tub (`vc3-kitchen-hold.jpg`). Both are still in Shopify Files, and you can add them back with the `fileUpdate` mutation and `referencesToAdd`.
 - **Christmas.** The Christmas look is on (`holiday_theme`). The sale is named "Christmas sale": 1 tub for $29.99 through 15 December, then $34.99 (`launch_last_day`, `launch_later_price`).
 - **Shipping.** The site says "Shipping takes 7 to 14 days" and free US shipping.
 - **Logo and browser tab icon** are in the header.
@@ -69,8 +69,9 @@ Most urgent first.
 | 8 Dec | `956a5d3` | Benefit icons in the buy box list |
 | 8 Dec | `66f109a` | Product photo row under the hero photo on phones |
 | 8 Dec | `b2cf51e` | Both merged into `main` and checked live |
-| 8 Dec | (this branch) | Photo row taken off the home page. The product page gallery swipes sideways on phones instead |
+| 8 Dec | `d312319`, `774dd75` | Photo row taken off the home page. On phones the product page's main photo and small photos swipe sideways. Live |
 | 8 Dec | (Shopify admin) | Removed `vc3-beans.jpg` and `vc3-kitchen-hold.jpg` from the product |
+| 8 Dec | (Shopify admin) | Added `vitalcocoa-supplement-facts.jpg` to the product as photo 5 |
 | 8 Dec | this commit | Docs reorganized and this handoff written |
 
 The session also made a draft back-of-tub photo with the badges, but it wasn't used. The owner's own `vc2-back-fdareg.jpg` is the one on the product.
