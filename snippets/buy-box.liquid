@@ -84,6 +84,15 @@
       {%- unless section.settings.app_replaces_selector -%}
         <fieldset class="fieldset">
           <legend>Choose your tubs</legend>
+          {%- liquid
+            assign sale_today = 'now' | date: '%Y%m%d' | plus: 0
+            assign sale_last_day = settings.launch_last_day | remove: '-' | plus: 0
+            assign sale_later = settings.launch_later_price | plus: 0
+            assign sale_on = false
+            if sale_today <= sale_last_day and sale_later > 0
+              assign sale_on = true
+            endif
+          -%}
           <div class="packs">
             {%- for v in product.variants -%}
               {%- liquid
@@ -97,6 +106,9 @@
                   if full > v.price
                     assign was = full
                   endif
+                elsif qty == 1 and sale_on and v.price < sale_later
+                  assign was = sale_later
+                  assign save = sale_later | minus: v.price | times: 100.0 | divided_by: sale_later | round
                 endif
               -%}
               <label class="pack">
@@ -111,7 +123,7 @@
               </label>
             {%- endfor -%}
           </div>
-          {%- if product.variants.size > 1 -%}<p class="packs__note">Crossed-out prices show what that many single tubs would cost.</p>{%- endif -%}
+          {%- if product.variants.size > 1 -%}<p class="packs__note">Crossed-out prices on 2 and 3 tubs show what that many single tubs would cost. The crossed-out price on 1 tub is its price after the {{ settings.sale_name | escape }} ends.</p>{%- endif -%}
         </fieldset>
       {%- endunless -%}
 
