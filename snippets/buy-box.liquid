@@ -109,7 +109,7 @@
                 endif
               -%}
               <label class="pack">
-                {%- if qty == 3 -%}<span class="pack__flag">BEST VALUE</span>{%- endif -%}
+                {%- if qty == 3 -%}<span class="pack__flag">BEST VALUE</span>{%- elsif qty == 2 -%}<span class="pack__flag">BEST SELLER</span>{%- endif -%}
                 <input type="radio" name="pack" value="{{ v.id }}"{% if v.id == selected.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %} data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-compare-price="{{ was }}"{% if alloc %} data-sub-price="{{ alloc.price }}" data-selling-plan="{{ alloc.selling_plan.id }}"{% endif %} data-days="{{ qty | times: settings.servings }}">
                 <span class="pack__radio" aria-hidden="true"></span>
                 <span>

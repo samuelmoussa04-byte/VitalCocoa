@@ -27,6 +27,8 @@ Owner's exception (Dec 2026): the back-label product photo keeps its "Made in th
 
 Owner's exception (Dec 2026): (−)-epicatechin may be named as one of the flavanols in cocoa, in the ingredient cards (`sections/flavanol-guide.liquid`). Never give an amount for it until a supplier lab report confirms one.
 
+Owner's statement (Dec 2026): 2 tubs was the best-selling pack in sales before the rebrand, so the 2-tub option carries a "Best seller" badge. Keep those sales records on file, and recheck the badge against this store's orders later.
+
 **Never state:** calories (the tub conflicts with itself), an epicatechin amount, "1200 mg of cocoa flavanols", iron/fiber/%DV figures, "made in USA", "heavy metal free", "FDA approved" (the FDA does not approve supplements), or any other badge from the old label beyond the three certifications above.
 
 ---
