@@ -137,7 +137,6 @@
           {%- if settings.shipping_time != blank -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg>Shipping takes {{ settings.shipping_time | escape }}</li>{%- endif -%}
           {%- if settings.ships_48h -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg>Ships in 48 hours</li>{%- endif -%}
         </ul>
-        {{ form | payment_button }}
         <div class="pays">{% for type in shop.enabled_payment_types %}{% unless type == 'paypal' %}{{ type | payment_type_svg_tag: class: 'pay' }}{% endunless %}{% endfor %}</div>
       </div>
     {%- endform -%}
