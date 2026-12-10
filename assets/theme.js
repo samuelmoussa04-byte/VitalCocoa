@@ -165,9 +165,10 @@
     var tabs = box.querySelectorAll('[data-ing-tab]');
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
-        var i = t.getAttribute('data-ing-tab');
+        /* a second press on the open card closes it */
+        var i = t.classList.contains('is-active') ? null : t.getAttribute('data-ing-tab');
         tabs.forEach(function (x) {
-          var on = x === t;
+          var on = x === t && i !== null;
           x.classList.toggle('is-active', on);
           x.setAttribute('aria-pressed', on ? 'true' : 'false');
         });

@@ -10,14 +10,14 @@
     </div>
     <div class="ing" data-ing>
       <div class="ing__tabs">
-        <button class="ing__tab is-active" type="button" data-ing-tab="0" aria-pressed="true"><img src="{{ 'ing-flavanols.svg' | asset_url }}" alt="" width="76" height="76"><span>Cocoa flavanols</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="0" aria-pressed="false"><img src="{{ 'ing-flavanols.svg' | asset_url }}" alt="" width="76" height="76"><span>Cocoa flavanols</span></button>
         <button class="ing__tab" type="button" data-ing-tab="1" aria-pressed="false"><img src="{{ 'ing-epicatechin.svg' | asset_url }}" alt="" width="76" height="76"><span>(&minus;)-Epicatechin</span></button>
         <button class="ing__tab" type="button" data-ing-tab="2" aria-pressed="false"><img src="{{ 'ing-flavonoids.svg' | asset_url }}" alt="" width="76" height="76"><span>Flavanols and flavonoids</span></button>
         <button class="ing__tab" type="button" data-ing-tab="3" aria-pressed="false"><img src="{{ 'ing-cocoa.svg' | asset_url }}" alt="" width="76" height="76"><span>High-flavanol cocoa</span></button>
         <button class="ing__tab" type="button" data-ing-tab="4" aria-pressed="false"><img src="{{ 'ing-nosugar.svg' | asset_url }}" alt="" width="76" height="76"><span>0 g sugar</span></button>
       </div>
 
-      <div class="ing__panel" data-ing-panel="0">
+      <div class="ing__panel" data-ing-panel="0" hidden>
         <img class="ing__art" src="{{ 'ing-flavanols.svg' | asset_url }}" alt="Cocoa beans" width="600" height="600" loading="lazy">
         <div>
           <h3 class="h3">Cocoa flavanols</h3>
@@ -40,6 +40,7 @@
             <li>Part of the cocoa flavanols in your cup</li>
             <li>Studied for its role in how the body makes nitric oxide*</li>
           </ul>
+          <p><strong>What nitric oxide does:</strong> It is a natural gas your body makes inside your blood vessels. It tells the vessels to relax, so blood can move freely and carry oxygen and nutrients around your body. It supports healthy blood flow and circulation.*</p>
         </div>
       </div>
 
