@@ -1,14 +1,72 @@
+{%- liquid
+  assign flav = settings.flavanol_mg
+  assign total = settings.total_mg
+-%}
 <section class="sec">
   <div class="wrap">
     <div class="sec-head sec-head--center">
-      <h2 class="h2">Get to know cocoa flavanols</h2>
-      <p class="lede">A simple look at what is in your cup.</p>
+      <h2 class="h2">What&rsquo;s in your cup</h2>
+      <p class="lede">Tap each one to see what it does for you.</p>
     </div>
-    <div class="guide">
-      <div class="card"><h3 class="h3">What they are</h3><p>Flavanols are plant compounds found in cocoa beans. They are also the part that gives cocoa its slightly bitter taste.</p></div>
-      <div class="card"><h3 class="h3">What they do</h3><p>They help the body make nitric oxide, which helps blood vessels relax. They support healthy blood flow and circulation, and healthy blood vessel function.*</p></div>
-      <div class="card"><h3 class="h3">Why the cocoa matters</h3><p>Washing cocoa in alkali, called Dutching, strips out most of the flavanols. VitalCocoa lists {{ settings.flavanol_mg }} mg in every serving.</p></div>
-      <div class="card"><h3 class="h3">Make it a habit</h3><p>Have one serving a day in water, warm milk, coffee or a smoothie. It has 0 g sugar, so you decide how sweet it is.</p></div>
+    <div class="ing" data-ing>
+      <div class="ing__tabs">
+        <button class="ing__tab is-active" type="button" data-ing-tab="0" aria-pressed="true"><svg aria-hidden="true"><use href="#i-bean"/></svg><span>Cocoa flavanols</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="1" aria-pressed="false"><svg aria-hidden="true"><use href="#i-molecule"/></svg><span>Flavanols and flavonoids</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="2" aria-pressed="false"><svg aria-hidden="true"><use href="#i-choc"/></svg><span>High-flavanol cocoa</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="3" aria-pressed="false"><svg aria-hidden="true"><use href="#i-nosugar"/></svg><span>0 g sugar</span></button>
+      </div>
+
+      <div class="ing__panel" data-ing-panel="0">
+        <img src="{{ 'vc3-beans.jpg' | asset_url }}" alt="VitalCocoa tub with cocoa beans" width="600" height="600" loading="lazy">
+        <div>
+          <h3 class="h3">Cocoa flavanols</h3>
+          <p>Flavanols are plant compounds found in cocoa beans. Each serving has {{ flav }} mg of cocoa flavanols.</p>
+          <ul>
+            <li>Help your body make nitric oxide*</li>
+            <li>Help blood vessels relax*</li>
+            <li>Support healthy blood flow and circulation*</li>
+            <li>Support healthy blood vessel function*</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ing__panel" data-ing-panel="1" hidden>
+        <img src="{{ 'vc3-stone-warm.jpg' | asset_url }}" alt="VitalCocoa tub" width="600" height="600" loading="lazy">
+        <div>
+          <h3 class="h3">Flavanols and flavonoids</h3>
+          <p>Flavonoids are the wider family of plant compounds that flavanols belong to.</p>
+          <ul>
+            <li>{{ total }} mg of flavanols and flavonoids in every serving</li>
+            <li>This total includes the {{ flav }} mg of cocoa flavanols</li>
+            <li>It is the number on the front of the tub</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ing__panel" data-ing-panel="2" hidden>
+        <img src="{{ 'vitalcocoa-landing.webp' | asset_url }}" alt="Enjoying a mug of VitalCocoa in the kitchen" width="600" height="600" loading="lazy">
+        <div>
+          <h3 class="h3">High-flavanol cocoa</h3>
+          <p>Washing cocoa in alkali, called Dutching, strips out most of the flavanols. VitalCocoa is a cocoa made to give you those flavanols in every cup.</p>
+          <ul>
+            <li>Deep dark chocolate taste</li>
+            <li>Mixes into water, milk, coffee or smoothies</li>
+            {%- if settings.natural_ingredients -%}<li>Made with only natural ingredients</li>{%- endif -%}
+          </ul>
+        </div>
+      </div>
+
+      <div class="ing__panel" data-ing-panel="3" hidden>
+        <img src="{{ 'vc3-kitchen-sip.jpg' | asset_url }}" alt="Drinking a mug of cocoa beside a tub of VitalCocoa" width="600" height="600" loading="lazy">
+        <div>
+          <h3 class="h3">0 g sugar</h3>
+          <p>There is no sugar in the tub, so you decide how sweet your cup is.</p>
+          <ul>
+            <li>Have it every day with 0 g sugar from the tub</li>
+            <li>Sweeten it to your own taste, or drink it dark</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>

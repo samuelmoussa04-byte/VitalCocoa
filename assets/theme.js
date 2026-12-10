@@ -160,6 +160,24 @@
     }
   });
 
+  /* ---------- clickable ingredients ---------- */
+  document.querySelectorAll('[data-ing]').forEach(function (box) {
+    var tabs = box.querySelectorAll('[data-ing-tab]');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var i = t.getAttribute('data-ing-tab');
+        tabs.forEach(function (x) {
+          var on = x === t;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        box.querySelectorAll('[data-ing-panel]').forEach(function (p) {
+          p.hidden = p.getAttribute('data-ing-panel') !== i;
+        });
+      });
+    });
+  });
+
   /* ---------- sticky mobile buy bar ---------- */
   var sticky = document.querySelector('[data-sticky-buy]');
   var buyBox = document.querySelector('[data-buy-form]');
