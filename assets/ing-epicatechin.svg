@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 12 306 266">
+  <g fill="none" stroke="#6B3A24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 136l29.4 17v34L90 204l-29.4-17v-34z"/>
+    <path d="M119.4 153l22-12.7M156.4 140.3l21.9 12.7v34l-29.4 17-29.5-17"/>
+    <path d="M178.3 153l29.4-17M207.7 136v-34L237.1 85l29.4 17v34l-29.4 17z"/>
+    <path d="M90 204v26M60.6 153L38 140M178.3 187l23 13M237.1 85V60M266.5 102l20-12"/>
+  </g>
+  <g fill="none" stroke="#6B3A24" stroke-width="4">
+    <circle cx="90" cy="170" r="19"/>
+    <circle cx="237.1" cy="119" r="19"/>
+  </g>
+  <g fill="#8F2330" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">
+    <text x="149" y="143">O</text>
+    <text x="90" y="253">OH</text>
+    <text x="30" y="140">HO</text>
+    <text x="219" y="215">OH</text>
+    <text x="237" y="48">OH</text>
+    <text x="298" y="87">OH</text>
+  </g>
+</svg>

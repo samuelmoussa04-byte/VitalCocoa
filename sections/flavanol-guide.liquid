@@ -10,14 +10,15 @@
     </div>
     <div class="ing" data-ing>
       <div class="ing__tabs">
-        <button class="ing__tab is-active" type="button" data-ing-tab="0" aria-pressed="true"><svg aria-hidden="true"><use href="#i-bean"/></svg><span>Cocoa flavanols</span></button>
-        <button class="ing__tab" type="button" data-ing-tab="1" aria-pressed="false"><svg aria-hidden="true"><use href="#i-molecule"/></svg><span>Flavanols and flavonoids</span></button>
-        <button class="ing__tab" type="button" data-ing-tab="2" aria-pressed="false"><svg aria-hidden="true"><use href="#i-choc"/></svg><span>High-flavanol cocoa</span></button>
-        <button class="ing__tab" type="button" data-ing-tab="3" aria-pressed="false"><svg aria-hidden="true"><use href="#i-nosugar"/></svg><span>0 g sugar</span></button>
+        <button class="ing__tab is-active" type="button" data-ing-tab="0" aria-pressed="true"><img src="{{ 'ing-flavanols.svg' | asset_url }}" alt="" width="76" height="76"><span>Cocoa flavanols</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="1" aria-pressed="false"><img src="{{ 'ing-epicatechin.svg' | asset_url }}" alt="" width="76" height="76"><span>(&minus;)-Epicatechin</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="2" aria-pressed="false"><img src="{{ 'ing-flavonoids.svg' | asset_url }}" alt="" width="76" height="76"><span>Flavanols and flavonoids</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="3" aria-pressed="false"><img src="{{ 'ing-cocoa.svg' | asset_url }}" alt="" width="76" height="76"><span>High-flavanol cocoa</span></button>
+        <button class="ing__tab" type="button" data-ing-tab="4" aria-pressed="false"><img src="{{ 'ing-nosugar.svg' | asset_url }}" alt="" width="76" height="76"><span>0 g sugar</span></button>
       </div>
 
       <div class="ing__panel" data-ing-panel="0">
-        <img src="{{ 'vc3-beans.jpg' | asset_url }}" alt="VitalCocoa tub with cocoa beans" width="600" height="600" loading="lazy">
+        <img class="ing__art" src="{{ 'ing-flavanols.svg' | asset_url }}" alt="Cocoa beans" width="600" height="600" loading="lazy">
         <div>
           <h3 class="h3">Cocoa flavanols</h3>
           <p>Flavanols are plant compounds found in cocoa beans. Each serving has {{ flav }} mg of cocoa flavanols.</p>
@@ -31,7 +32,19 @@
       </div>
 
       <div class="ing__panel" data-ing-panel="1" hidden>
-        <img src="{{ 'vc3-stone-warm.jpg' | asset_url }}" alt="VitalCocoa tub" width="600" height="600" loading="lazy">
+        <img class="ing__art" src="{{ 'ing-epicatechin.svg' | asset_url }}" alt="Drawing of the epicatechin molecule" width="600" height="600" loading="lazy">
+        <div>
+          <h3 class="h3">(&minus;)-Epicatechin</h3>
+          <p>Epicatechin is one of the flavanols found naturally in cocoa beans.</p>
+          <ul>
+            <li>Part of the cocoa flavanols in your cup</li>
+            <li>Studied for its role in how the body makes nitric oxide*</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ing__panel" data-ing-panel="2" hidden>
+        <img class="ing__art" src="{{ 'ing-flavonoids.svg' | asset_url }}" alt="Cacao pod" width="600" height="600" loading="lazy">
         <div>
           <h3 class="h3">Flavanols and flavonoids</h3>
           <p>Flavonoids are the wider family of plant compounds that flavanols belong to.</p>
@@ -43,8 +56,8 @@
         </div>
       </div>
 
-      <div class="ing__panel" data-ing-panel="2" hidden>
-        <img src="{{ 'vitalcocoa-landing.webp' | asset_url }}" alt="Enjoying a mug of VitalCocoa in the kitchen" width="600" height="600" loading="lazy">
+      <div class="ing__panel" data-ing-panel="3" hidden>
+        <img class="ing__art" src="{{ 'ing-cocoa.svg' | asset_url }}" alt="Scoop of cocoa powder" width="600" height="600" loading="lazy">
         <div>
           <h3 class="h3">High-flavanol cocoa</h3>
           <p>Washing cocoa in alkali, called Dutching, strips out most of the flavanols. VitalCocoa is a cocoa made to give you those flavanols in every cup.</p>
@@ -56,8 +69,8 @@
         </div>
       </div>
 
-      <div class="ing__panel" data-ing-panel="3" hidden>
-        <img src="{{ 'vc3-kitchen-sip.jpg' | asset_url }}" alt="Drinking a mug of cocoa beside a tub of VitalCocoa" width="600" height="600" loading="lazy">
+      <div class="ing__panel" data-ing-panel="4" hidden>
+        <img class="ing__art" src="{{ 'ing-nosugar.svg' | asset_url }}" alt="Sugar cube crossed out" width="600" height="600" loading="lazy">
         <div>
           <h3 class="h3">0 g sugar</h3>
           <p>There is no sugar in the tub, so you decide how sweet your cup is.</p>
