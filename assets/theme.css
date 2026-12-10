@@ -764,8 +764,8 @@ textarea.field { min-height: 168px; padding: 14px 16px; line-height: 1.5; resize
 .buy__checks svg { width: 38px; height: 38px; padding: 7px; }
 .pays { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
 .pay { width: 40px; height: auto; }
-.shop .gallery__main { aspect-ratio: 4 / 5; }
-.gallery__main img { width: 100%; height: 100%; object-fit: cover; }
+.shop .gallery__main { aspect-ratio: 1 / 1; }
+.gallery__main img { width: 100%; height: 100%; object-fit: contain; }
 .reviews { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
 .review { margin: 0; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
 .review__photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
