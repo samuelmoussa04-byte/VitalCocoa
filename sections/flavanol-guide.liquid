@@ -27,6 +27,7 @@
             <li>Help blood vessels relax*</li>
             <li>Support healthy blood flow and circulation*</li>
             <li>Support healthy blood vessel function*</li>
+            <li>More than the daily amount of cocoa flavanols used in COSMOS, the largest cocoa study ever run. VitalCocoa was not part of that study.*</li>
           </ul>
           <p><strong>What cocoa flavanols do:</strong> They help your body make nitric oxide, which tells your blood vessels to relax. That helps blood move freely and supports healthy blood flow, circulation and blood vessel function.*</p>
         </div>
@@ -40,6 +41,7 @@
           <ul>
             <li>Part of the cocoa flavanols in your cup</li>
             <li>Studied for its role in how the body makes nitric oxide*</li>
+            <li>Comes in your daily cup, with no extra pill to take</li>
           </ul>
           <p><strong>What nitric oxide does:</strong> It is a natural gas your body makes inside your blood vessels. It tells the vessels to relax, so blood can move freely and carry oxygen and nutrients around your body. It supports healthy blood flow and circulation.*</p>
         </div>
@@ -54,6 +56,8 @@
             <li>{{ total }} mg of flavanols and flavonoids in every serving</li>
             <li>This total includes the {{ flav }} mg of cocoa flavanols</li>
             <li>It is the number on the front of the tub</li>
+            <li>You get the full amount in one cup</li>
+            <li>About {{ settings.servings }} servings in each tub</li>
           </ul>
           <p><strong>What flavonoids do:</strong> They are the plant family your cocoa flavanols come from. The flavanols are the members that support healthy blood flow and circulation.*</p>
         </div>
@@ -68,6 +72,10 @@
             <li>Deep dark chocolate taste</li>
             <li>Mixes into water, milk, coffee or smoothies</li>
             {%- if settings.natural_ingredients -%}<li>Made with only natural ingredients</li>{%- endif -%}
+            <li>Enjoy it hot or cold</li>
+            {%- if settings.cert_lab_tested -%}<li>Third-party lab tested</li>{%- endif -%}
+            {%- if settings.cert_gmp -%}<li>Made in a GMP-certified facility</li>{%- endif -%}
+            {%- if settings.cert_fda_registered -%}<li>Made in an FDA-registered facility</li>{%- endif -%}
           </ul>
           <p><strong>What high-flavanol cocoa does:</strong> It puts the flavanols that washed cocoa loses into your daily cup, to support healthy blood vessel function.*</p>
         </div>
@@ -81,6 +89,7 @@
           <ul>
             <li>Have it every day with 0 g sugar from the tub</li>
             <li>Sweeten it to your own taste, or drink it dark</li>
+            <li>Add honey, your own sweetener, or nothing at all</li>
           </ul>
           <p><strong>What 0 g sugar does:</strong> It lets you enjoy a daily cup with no sugar from the tub, so you choose if you want it sweet.</p>
         </div>
