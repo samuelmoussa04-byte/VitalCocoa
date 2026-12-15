@@ -97,7 +97,11 @@
                 assign alloc = v.selling_plan_allocations | first
                 assign save = 0
                 assign was = v.compare_at_price | default: 0
-                if single_price > 0 and qty > 1
+                if qty > 1 and sale_on and v.compare_at_price > v.price
+                  assign was = v.compare_at_price
+                  assign save = was | minus: v.price | times: 100.0 | divided_by: was | round
+                elsif single_price > 0 and qty > 1
+                  assign was = 0
                   assign full = single_price | times: qty
                   assign save = full | minus: v.price | times: 100.0 | divided_by: full | round
                   if full > v.price
@@ -109,7 +113,7 @@
                 endif
               -%}
               <label class="pack">
-                {%- if qty == 3 -%}<span class="pack__flag">BEST VALUE</span>{%- elsif qty == 2 -%}<span class="pack__flag">BEST SELLER</span>{%- endif -%}
+                {%- if qty == 3 -%}<span class="pack__flag">BEST-SELLING BUNDLE · BEST VALUE</span>{%- endif -%}
                 <input type="radio" name="pack" value="{{ v.id }}"{% if v.id == selected.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %} data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-compare-price="{{ was }}"{% if alloc %} data-sub-price="{{ alloc.price }}" data-selling-plan="{{ alloc.selling_plan.id }}"{% endif %} data-days="{{ qty | times: settings.servings }}">
                 <span class="pack__radio" aria-hidden="true"></span>
                 <span>
@@ -120,7 +124,7 @@
               </label>
             {%- endfor -%}
           </div>
-          {%- if product.variants.size > 1 -%}<p class="packs__note">Crossed-out prices on 2 and 3 tubs show what that many single tubs would cost. The crossed-out price on 1 tub is its price after the {{ settings.sale_name | escape }} ends.</p>{%- endif -%}
+          {%- if product.variants.size > 1 -%}<p class="packs__note">{% if sale_on %}Crossed-out prices are the regular prices after the {{ settings.sale_name | escape }} ends.{% else %}Crossed-out prices show what that many single tubs would cost.{% endif %}</p>{%- endif -%}
         </fieldset>
       {%- endunless -%}
 

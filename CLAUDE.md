@@ -17,7 +17,7 @@ Before starting work, read `docs/HANDOFF.md` (current state, open items, how to 
 | Serving directions | `{{SERVING_DIRECTIONS}}` | Label says 4 scoops per serving; owner must confirm. Default text: "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie." |
 | Caffeine | `{{CAFFEINE_MG}}` | Unknown. Hide any caffeine line while the setting is blank |
 | Guarantee | 60 days, unopened tubs only | "If VitalCocoa isn't for you, send back any unopened tubs within 60 days for a full refund." |
-| Holiday sale | "Christmas sale" | Same price and end date as before ($29.99 through December 15, then $34.99). Setting `sale_name`. Christmas look is setting `holiday_theme`; turn off after the holidays |
+| Holiday sale | "Christmas sale" | Same price and end date as before ($29.99 through December 15, then $34.99). Since 15 Dec 2026 the sale also covers 2 tubs ($54.99, regular $69.99) and 3 tubs ($74.99, regular $99.99); the regular prices are the variants' compare-at prices and must be charged once the sale ends. Setting `sale_name`. Christmas look is setting `holiday_theme`; turn off after the holidays |
 | Shipping time | "Shipping takes 7 to 14 days" | Owner's statement, Dec 2026. Setting `shipping_time`. Also in the Shopify shipping policy and the US checkout rate |
 | Shipping speed | "Ships in 48 hours" | Only if setting `ships_48h` is on (default off) |
 | Prices | `{{PRICE_1}}`, `{{PRICE_3}}`, `{{PRICE_6}}` | Pending. Pull real prices from product variants |
@@ -27,7 +27,7 @@ Owner's exception (Dec 2026): the back-label product photo keeps its "Made in th
 
 Owner's exception (Dec 2026): (−)-epicatechin may be named as one of the flavanols in cocoa, in the ingredient cards (`sections/flavanol-guide.liquid`). Never give an amount for it until a supplier lab report confirms one.
 
-Owner's statement (Dec 2026): 2 tubs was the best-selling pack in sales before the rebrand, so the 2-tub option carries a "Best seller" badge. Keep those sales records on file, and recheck the badge against this store's orders later.
+Owner's statement (Dec 2026): 2 tubs was the best-selling pack in sales before the rebrand, so the 2-tub option carried a "Best seller" badge. Changed 15 Dec 2026 at the owner's request: the badge moved to 3 tubs as "Best-selling bundle · Best value". On this store so far, 3 tubs has 5 orders and 2 tubs has 3 (1 tub has 12, so don't shorten it to "Best seller").
 
 **Never state:** calories (the tub conflicts with itself), an epicatechin amount, "1200 mg of cocoa flavanols", iron/fiber/%DV figures, "made in USA", "heavy metal free", "FDA approved" (the FDA does not approve supplements), or any other badge from the old label beyond the three certifications above.
 
