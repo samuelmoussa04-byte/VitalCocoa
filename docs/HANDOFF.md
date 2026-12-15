@@ -11,7 +11,7 @@ Last updated 8 December 2026, at the end of a cloud Claude Code session (4 to 8 
 | Live theme | "VitalCocoa/main", theme ID `190704550133`, connected to the `main` branch through Shopify's GitHub integration |
 | Dev theme | ID `190635049205` (in `.theme-id.json`, for Shopify CLI) |
 | Product | "VitalCocoa High-Flavanol Cocoa", handle `vitalcocoa`, product ID `16001122369781` |
-| Variants (US prices, USD) | 1 Tub $29.99, 2 Tubs $54.99 (compare-at $69.99), 3 Tubs $74.99 (compare-at $99.99). Inventory is not tracked |
+| Variants (US prices, USD) | 1 Tub $29.99, 2 Tubs $69.99, 3 Tubs $99.99 (US price list too). During the Christmas sale two automatic discounts take $15 off 2 tubs and $25 off 3 tubs (so $54.99 and $74.99 at checkout). Inventory is not tracked |
 | Markets | United States active. Canada is a draft. The store's base currency is CAD |
 | Reusable template | Private repo `samuelmoussa04-byte/shopify-store-template`: this theme's layout with the brand taken out, plus `PLAYBOOK.md` (full setup instructions to paste into any chat) for building another single-product store |
 
@@ -47,7 +47,7 @@ Last updated 8 December 2026, at the end of a cloud Claude Code session (4 to 8 
 Most urgent first.
 
 1. **Order #1001 is paid but not fulfilled.** Fulfill it. If it was the owner's own test purchase, refund or cancel it in Shopify admin.
-2. **The sale ends 15 December.** The theme hides the sale line by itself after that day. But someone has to raise the prices in Shopify on 16 December: 1 tub to $34.99, 2 tubs to $69.99 and 3 tubs to $99.99, and clear the compare-at prices.
+2. **The sale ends 15 December.** The theme hides the sale line by itself after that day. The 2 and 3 tub discounts end on their own that night, and the theme stops showing the sale prices. Someone has to raise the 1-tub price to $34.99 in Shopify on 16 December. To extend the sale, change the discounts' end date and `launch_last_day` together.
 3. **After the holidays,** turn off Theme settings > Christmas look and change or clear the sale name.
 4. **Product photos conflict with `CLAUDE.md`.** Every tub photo shows "600MG(-)-EPICATECHIN" and "27 CALORIES" on the label, which the rules say never to state. The back-label photo text also names "Black Forest's Cocoa", which looks like an old brand name. The owner needs to decide whether to edit the photos.
 5. **Two buy box claims aren't on the allowed list.** "Helps your body make nitric oxide*" and "Helps blood vessels relax*" are not among the allowed claims in `CLAUDE.md` section 5. Have them checked for compliance, or remove them.

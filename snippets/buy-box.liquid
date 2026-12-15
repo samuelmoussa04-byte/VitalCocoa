@@ -15,6 +15,23 @@
     assign selected = product.selected_or_first_available_variant
   endif
   assign first_alloc = selected.selling_plan_allocations | first
+  assign sale_today = 'now' | date: '%Y%m%d' | plus: 0
+  assign sale_last_day = settings.launch_last_day | remove: '-' | plus: 0
+  assign sale_later = settings.launch_later_price | plus: 0
+  assign sale_on = false
+  if sale_today <= sale_last_day and sale_later > 0
+    assign sale_on = true
+  endif
+  assign sel_qty = selected.title | split: ' ' | first | plus: 0
+  assign sel_off = 0
+  if sale_on
+    if sel_qty == 2
+      assign sel_off = settings.sale_off_2 | plus: 0
+    elsif sel_qty == 3
+      assign sel_off = settings.sale_off_3 | plus: 0
+    endif
+  endif
+  assign selected_shown = selected.price | minus: sel_off
 -%}
 <div class="wrap shop">
   <div class="gallery" data-gallery>
@@ -81,15 +98,6 @@
       {%- unless section.settings.app_replaces_selector -%}
         <fieldset class="fieldset">
           <legend>Choose your tubs</legend>
-          {%- liquid
-            assign sale_today = 'now' | date: '%Y%m%d' | plus: 0
-            assign sale_last_day = settings.launch_last_day | remove: '-' | plus: 0
-            assign sale_later = settings.launch_later_price | plus: 0
-            assign sale_on = false
-            if sale_today <= sale_last_day and sale_later > 0
-              assign sale_on = true
-            endif
-          -%}
           <div class="packs">
             {%- for v in product.variants -%}
               {%- liquid
@@ -97,9 +105,18 @@
                 assign alloc = v.selling_plan_allocations | first
                 assign save = 0
                 assign was = v.compare_at_price | default: 0
-                if qty > 1 and sale_on and v.compare_at_price > v.price
-                  assign was = v.compare_at_price
-                  assign save = was | minus: v.price | times: 100.0 | divided_by: was | round
+                assign off = 0
+                if sale_on
+                  if qty == 2
+                    assign off = settings.sale_off_2 | plus: 0
+                  elsif qty == 3
+                    assign off = settings.sale_off_3 | plus: 0
+                  endif
+                endif
+                assign shown = v.price | minus: off
+                if off > 0
+                  assign was = v.price
+                  assign save = off | times: 100.0 | divided_by: was | round
                 elsif single_price > 0 and qty > 1
                   assign was = 0
                   assign full = single_price | times: qty
@@ -114,13 +131,13 @@
               -%}
               <label class="pack">
                 {%- if qty == 3 -%}<span class="pack__flag">BEST-SELLING BUNDLE · BEST VALUE</span>{%- endif -%}
-                <input type="radio" name="pack" value="{{ v.id }}"{% if v.id == selected.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %} data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-compare-price="{{ was }}"{% if alloc %} data-sub-price="{{ alloc.price }}" data-selling-plan="{{ alloc.selling_plan.id }}"{% endif %} data-days="{{ qty | times: settings.servings }}">
+                <input type="radio" name="pack" value="{{ v.id }}"{% if v.id == selected.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %} data-variant-id="{{ v.id }}" data-price="{{ shown }}" data-compare-price="{{ was }}"{% if alloc %} data-sub-price="{{ alloc.price }}" data-selling-plan="{{ alloc.selling_plan.id }}"{% endif %} data-days="{{ qty | times: settings.servings }}">
                 <span class="pack__radio" aria-hidden="true"></span>
                 <span>
                   <span class="pack__name">{% if product.has_only_default_variant %}1 Tub{% else %}{{ v.title | escape }}{% endif %}{% if save > 0 %}<span class="save-pill">SAVE {{ save }}%</span>{% endif %}</span>
                   <span class="pack__note">{% if v.available %}{{ qty | times: settings.servings }} servings{% else %}Sold out{% endif %}</span>
                 </span>
-                <span class="pack__price">{% if was > v.price %}<s data-pack-compare>{{ was | money }}</s>{% endif %}<strong data-pack-price>{{ v.price | money }}</strong>{% if qty > 1 %}<span>{{ v.price | divided_by: qty | money }} a tub</span>{% endif %}</span>
+                <span class="pack__price">{% if was > shown %}<s data-pack-compare>{{ was | money }}</s>{% endif %}<strong data-pack-price>{{ shown | money }}</strong>{% if qty > 1 %}<span>{{ shown | divided_by: qty | money }} a tub</span>{% endif %}</span>
               </label>
             {%- endfor -%}
           </div>
@@ -132,7 +149,7 @@
 
       <div class="atc">
         <button class="btn btn--blue btn--lg btn--block" type="submit" name="add"{% unless selected.available %} disabled{% endunless %}>
-          <span data-atc-label>{% if selected.available %}Add to cart — {{ selected.price | money }}{% else %}Sold out{% endif %}</span>
+          <span data-atc-label>{% if selected.available %}Add to cart — {{ selected_shown | money }}{% else %}Sold out{% endif %}</span>
         </button>
         <ul class="ticksrow ticksrow--center">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ settings.guarantee_days }}-day guarantee</li>
@@ -160,7 +177,7 @@
 
 {%- if section.settings.show_sticky -%}
   <div class="sticky-buy" data-sticky-buy>
-    <div class="sticky-buy__txt"><strong>{{ product.title | escape }}</strong><span data-sticky-price>{{ selected.price | money }}</span></div>
+    <div class="sticky-buy__txt"><strong>{{ product.title | escape }}</strong><span data-sticky-price>{{ selected_shown | money }}</span></div>
     <a class="btn btn--white" href="#shop">Add to cart</a>
   </div>
 {%- endif -%}
