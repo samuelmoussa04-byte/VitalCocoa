@@ -11,7 +11,7 @@ Last updated 8 December 2026, at the end of a cloud Claude Code session (4 to 8 
 | Live theme | "VitalCocoa/main", theme ID `190704550133`, connected to the `main` branch through Shopify's GitHub integration |
 | Dev theme | ID `190635049205` (in `.theme-id.json`, for Shopify CLI) |
 | Product | "VitalCocoa High-Flavanol Cocoa", handle `vitalcocoa`, product ID `16001122369781` |
-| Variants (US prices, USD) | 1 Tub $29.99, 2 Tubs $54.99 (compare-at $69.99), 3 Tubs $74.99 (compare-at $99.99), set 18 Dec 2026 at the owner's request, in the variants and in the US price list. The page crosses out the compare-at prices. The Christmas automatic discounts expired 16 Dec and are not used now. Promo code JOLLY (20% off the 2 and 3 tub packs, for the email list) is not mentioned on the site. Inventory is not tracked |
+| Variants (US prices, USD) | 1 Tub $29.99 (compare-at $34.99), 2 Tubs $54.99 (compare-at $69.99), 3 Tubs $74.99 (compare-at $99.99), set 18 Dec 2026 at the owner's request, in the variants and in the US price list. The page crosses out the compare-at prices. The Christmas automatic discounts expired 16 Dec and are not used now. Promo code JOLLY (20% off the 2 and 3 tub packs, for the email list) is not mentioned on the site. Inventory is not tracked |
 | Markets | United States active. Canada is a draft. The store's base currency is CAD |
 | Reusable template | Private repo `samuelmoussa04-byte/shopify-store-template`: this theme's layout with the brand taken out, plus `PLAYBOOK.md` (full setup instructions to paste into any chat) for building another single-product store |
 

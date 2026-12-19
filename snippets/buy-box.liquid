@@ -117,7 +117,7 @@
                 if off > 0
                   assign was = v.price
                   assign save = off | times: 100.0 | divided_by: was | round
-                elsif qty > 1 and v.compare_at_price > v.price
+                elsif v.compare_at_price > v.price
                   assign was = v.compare_at_price
                   assign save = was | minus: v.price | times: 100.0 | divided_by: was | round
                 elsif single_price > 0 and qty > 1
