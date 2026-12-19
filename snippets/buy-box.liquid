@@ -117,6 +117,9 @@
                 if off > 0
                   assign was = v.price
                   assign save = off | times: 100.0 | divided_by: was | round
+                elsif qty > 1 and v.compare_at_price > v.price
+                  assign was = v.compare_at_price
+                  assign save = was | minus: v.price | times: 100.0 | divided_by: was | round
                 elsif single_price > 0 and qty > 1
                   assign was = 0
                   assign full = single_price | times: qty
@@ -141,7 +144,7 @@
               </label>
             {%- endfor -%}
           </div>
-          {%- if product.variants.size > 1 -%}<p class="packs__note">{% if sale_on %}Crossed-out prices are the regular prices after the {{ settings.sale_name | escape }} ends.{% else %}Crossed-out prices show what that many single tubs would cost.{% endif %}</p>{%- endif -%}
+          {%- if product.variants.size > 1 -%}<p class="packs__note">{% if sale_on %}Crossed-out prices are the regular prices after the {{ settings.sale_name | escape }} ends.{% elsif product.compare_at_price_max > product.price_min %}Crossed-out prices are the regular prices.{% else %}Crossed-out prices show what that many single tubs would cost.{% endif %}</p>{%- endif -%}
         </fieldset>
       {%- endunless -%}
 
