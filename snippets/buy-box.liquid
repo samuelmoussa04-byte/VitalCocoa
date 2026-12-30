@@ -160,6 +160,7 @@
           {%- if settings.ships_48h -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg>Ships in 48 hours</li>{%- endif -%}
         </ul>
         <div class="pays">{% for type in shop.enabled_payment_types %}{% unless type == 'paypal' %}{{ type | payment_type_svg_tag: class: 'pay' }}{% endunless %}{% endfor %}</div>
+        <p class="official-note">Only sold at <a href="{{ routes.root_url }}">vitalcocoa.store</a>. We do not sell on Amazon or eBay.</p>
       </div>
     {%- endform -%}
 

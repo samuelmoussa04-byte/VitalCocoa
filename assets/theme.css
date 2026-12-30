@@ -937,3 +937,6 @@ a.announce__pill { text-decoration: none; margin: 0; }
   .ing__tab { min-height: 112px; font-size: 14px; }
   .ing__panel { grid-template-columns: 1fr; }
 }
+
+.official-note { margin: 12px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: #6B5A50; }
+.official-note a { color: inherit; text-decoration: underline; }
