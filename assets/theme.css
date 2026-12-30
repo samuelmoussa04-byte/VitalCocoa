@@ -946,14 +946,14 @@ a.announce__pill { text-decoration: none; margin: 0; }
   .shop { gap: 14px; }
   .buy { display: contents; }
   .buy__title { order: 0; font-size: 1.65rem; line-height: 1.1; letter-spacing: -.03em; margin: 0; }
-  .proof { order: 1; margin: -6px 0 0; font-size: 14px; }
+  .buy > .proof { order: 1; margin: -6px 0 0; font-size: 14px; }
   .buy__sub { order: 2; margin: -6px 0 0; font-size: 14px; line-height: 1.4; }
   .gallery { order: 3; gap: 8px; }
   .shop .gallery__main { width: 88%; margin-inline: auto; }
-  .buy > form { order: 4; }
-  .buy__lede { order: 5; margin: 0; font-size: 14.5px; line-height: 1.45; }
-  .buy > .certs { order: 6; margin: 0; }
-  .buy__checks { order: 7; margin: 0; gap: 10px; font-size: 14.5px; }
+  .buy > form { order: 5; }
+  .buy__lede { order: 6; margin: 0; font-size: 14.5px; line-height: 1.45; }
+  .buy > .certs { order: 7; margin: 0; }
+  .buy__checks { order: 4; margin: 0; gap: 8px; font-size: 14.5px; }
   .buy__checks svg { width: 32px; height: 32px; padding: 6px; }
   .buy > .drawers { order: 8; }
   .gallery__thumb { flex-basis: calc((100% - 30px) / 4.2); border-radius: 12px; }
