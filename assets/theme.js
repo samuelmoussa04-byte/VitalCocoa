@@ -381,6 +381,19 @@ document.querySelectorAll('[data-rv]').forEach(function (el) {
   el.addEventListener('click', function () { el.classList.toggle('is-paused'); });
 });
 
+/* home page: a small Shop bar on phones, shown only while no Shop button is on screen */
+(function () {
+  var bar = document.querySelector('[data-shop-bar]');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  var targets = document.querySelectorAll('[data-shop-target], .ftr');
+  var seen = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+    bar.classList.toggle('is-visible', seen.size === 0);
+  });
+  targets.forEach(function (t) { io.observe(t); });
+})();
+
 /* ---------- review arrows ---------- */
 (function () {
   'use strict';

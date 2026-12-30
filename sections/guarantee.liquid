@@ -5,7 +5,7 @@
     <div>
       <h2 class="h2">Try it with a <span class="underline">{{ settings.guarantee_days }}-day guarantee.</span></h2>
       <p class="lede">{{ settings.guarantee_text | escape }}</p>
-      <p><a class="btn btn--blue btn--lg btn--lift" href="{% render 'product-url' %}">Shop VitalCocoa</a></p>
+      <p><a class="btn btn--blue btn--lg btn--lift" data-shop-target href="{% render 'product-url' %}">Shop VitalCocoa</a></p>
       <ul class="ticksrow">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free tracked US shipping</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Full refund</li>
