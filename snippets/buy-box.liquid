@@ -77,8 +77,6 @@
       <li><svg aria-hidden="true"><use href="#i-mug"/></svg>Mixes into water, milk, coffee or smoothies</li>
     </ul>
 
-    <div class="scam"><span class="scam__icon" aria-hidden="true">!</span><div><strong>Please be careful of scams &mdash; we do not sell on Amazon.</strong><p>VitalCocoa products are only sold here at <a href="{{ routes.root_url }}">vitalcocoa.store</a>. Beware of unauthorized listings on Amazon or eBay.</p></div></div>
-
     {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
 
     {%- form 'product', product, data-buy-form: '', data-currency: cart.currency.iso_code, data-locale: request.locale.iso_code -%}
