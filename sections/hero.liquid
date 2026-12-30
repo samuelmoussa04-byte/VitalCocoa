@@ -16,7 +16,7 @@
       {%- if section.settings.explainer != blank -%}<p class="hero__explain">{{ section.settings.explainer | escape }}</p>{%- endif -%}
       <p class="lede">{{ section.settings.text | replace: '[mg]', mg | replace: '[total]', total | escape }}{% if settings.natural_ingredients %} It is made with only natural ingredients.{% endif %}</p>
       {%- render 'launch-offer', product: p -%}
-      <div class="hero__cta">
+      <div class="hero__cta" data-shop-target>
         <a class="btn btn--blue btn--lg btn--lift" href="{% if section.settings.to_buy_box %}#shop{% else %}{% render 'product-url' %}{% endif %}">Shop VitalCocoa</a>
         <a class="btn btn--white btn--lg btn--lift" href="/pages/the-science">Read the science</a>
       </div>
@@ -24,6 +24,12 @@
     </div>
   </div>
 </section>
+{%- if template.name == 'index' and p != blank -%}
+  <div class="shop-bar" data-shop-bar>
+    <div class="shop-bar__txt">VitalCocoa<span>From {{ p.price_min | money }}</span></div>
+    <a class="btn btn--white" href="{{ p.url }}">Shop now</a>
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
