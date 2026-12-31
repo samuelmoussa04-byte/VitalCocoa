@@ -1112,3 +1112,5 @@ a.announce__pill { text-decoration: none; margin: 0; }
 @keyframes vc-burst { 0% { opacity: 0; transform: scale(.1); } 8% { opacity: 1; } 55% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(1.25); } }
 @media (prefers-reduced-motion: reduce) { .announce__fx { display: none; } }
 @media (max-width: 700px) { .announce__fx i:nth-child(3), .announce__fx i:nth-child(4) { display: none; } }
+
+.announce a, .announce a:hover, .announce a:focus { text-decoration: none !important; }
