@@ -34,7 +34,7 @@
       { "type": "text", "id": "old_brand_name", "label": "Previous brand name" },
       { "type": "text", "id": "customer_proof", "label": "Customer count line", "info": "Keep sales records that support this number. Leave blank to hide.", "default": "Enjoyed by 50,000+ customers" },
       { "type": "checkbox", "id": "holiday_theme", "label": "Christmas look", "default": true, "info": "Lights, snow and holiday colors. Turn off after the holidays." },
-      { "type": "text", "id": "sale_name", "label": "Sale name", "default": "Christmas sale" },
+      { "type": "text", "id": "sale_name", "label": "Sale name", "default": "New Year sale" },
       { "type": "text", "id": "launch_last_day", "label": "Sale: last day (YYYY-MM-DD)", "info": "Raise the product price the next day. Leave blank to hide.", "default": "2026-12-15" },
       { "type": "number", "id": "launch_later_price", "label": "Price after the sale, in cents", "default": 3499 },
       { "type": "number", "id": "sale_off_2", "label": "Sale: amount off 2 tubs, in cents", "info": "Must match the automatic discount in Shopify. Shown only through the sale's last day.", "default": 1500 },
